@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosenbrock – Prüfungsskript A4</title>
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --g:   #b04500;
+  --gm:  #d35400;
+  --gl:  #fef5ec;
+  --gb:  #f0b27a;
+  --ink: #1c2833;
+  --mid: #4a5568;
+  --rule:#f5cba7;
+  --wahl:#1a6b3a;
+  --wahl-bg:#eafaf1;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 8pt; line-height: 1.42;
+  color: var(--ink); background: #e8e8e8;
+}
+.page {
+  width: 210mm; margin: 8mm auto;
+  padding: 11mm 12mm 12mm;
+  background: white; box-shadow: 0 2px 14px rgba(0,0,0,0.18);
+}
+
+.hdr {
+  border-bottom: 2.5pt solid var(--g);
+  padding-bottom: 5pt; margin-bottom: 8pt;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.hdr h1 { font-size: 12.5pt; font-weight: 800; color: var(--g); line-height: 1.2; }
+.hdr h1 em {
+  font-style: normal; font-size: 7pt; font-weight: 700;
+  background: var(--g); color: white;
+  padding: 1.5pt 6pt; border-radius: 3pt; margin-left: 5pt; vertical-align: middle;
+}
+.hdr h1 em.wahl {
+  background: var(--wahl);
+}
+.hdr .sub { font-size: 6.8pt; color: var(--mid); text-align: right; line-height: 1.55; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6pt;
+}
+
+.block-wide {
+  grid-column: 1 / -1;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.block {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.lbl {
+  display: block; font-size: 6.3pt; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1pt;
+  color: white; background: var(--g);
+  padding: 2.5pt 6pt; border-radius: 3pt 3pt 0 0;
+}
+.lbl.wahl { background: var(--wahl); }
+
+.card {
+  border: 0.5pt solid var(--gb); border-left: 2.5pt solid var(--g);
+  border-radius: 0 3pt 3pt 3pt;
+  padding: 5pt 6pt 4pt 5pt; background: white;
+}
+.card.wahl {
+  border-color: #a9dfbf; border-left-color: var(--wahl);
+}
+
+.ct {
+  font-size: 8.2pt; font-weight: 700; color: var(--g);
+  border-bottom: 0.5pt solid var(--rule);
+  padding-bottom: 2pt; margin-bottom: 3pt; line-height: 1.3;
+}
+.ct.wahl { color: var(--wahl); border-bottom-color: #a9dfbf; }
+.ct .hot {
+  font-size: 6pt; font-weight: 700;
+  background: var(--gl); color: var(--g);
+  padding: 1pt 4pt; border-radius: 2pt; margin-left: 4pt; vertical-align: middle;
+}
+.ct .hot.wahl { background: var(--wahl-bg); color: var(--wahl); }
+
+.q {
+  font-size: 7.6pt; font-style: italic; color: var(--mid);
+  border-left: 1.8pt solid var(--gm); padding-left: 4pt;
+  margin: 2.5pt 0 1.5pt; line-height: 1.35;
+}
+.a { font-size: 7.8pt; line-height: 1.48; padding-left: 1pt; margin-bottom: 2.5pt; }
+.a b { font-weight: 700; }
+.a br { display: block; margin-top: 1.2pt; }
+
+table {
+  width: 100%; border-collapse: collapse; font-size: 7.2pt; margin: 2.5pt 0;
+  page-break-inside: avoid; break-inside: avoid;
+}
+th { background: var(--gl); font-weight: 700; padding: 2pt 3.5pt; border: 0.5pt solid var(--gb); text-align: left; }
+td { padding: 1.8pt 3.5pt; border: 0.5pt solid #f5cba7; vertical-align: top; line-height: 1.36; }
+tr:nth-child(even) td { background: #fdfaf6; }
+th.wahl { background: var(--wahl-bg); border-color: #a9dfbf; color: var(--wahl); }
+td.wahl-row { background: #f2fdf6; }
+
+ul.c, ol.c { padding-left: 10pt; margin: 2pt 0 2.5pt; }
+ul.c li, ol.c li { font-size: 7.8pt; line-height: 1.4; margin-bottom: 1.5pt; }
+
+.tip {
+  background: #fffbea; border-left: 2pt solid #c9a800;
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #4a3800;
+}
+.warn {
+  background: #fef5ec; border-left: 2pt solid #e67e22;
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #6e3200;
+}
+.danger {
+  background: #fef2f0; border-left: 2pt solid #c0392b;
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #7b1f1f;
+}
+.ok {
+  background: var(--gl); border-left: 2pt solid var(--g);
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #6e3200;
+}
+
+mark   { background: #fdebd0; padding: 0 1.5pt; border-radius: 1pt; }
+mark.g { background: #d5f5e3; }
+mark.r { background: #fadbd8; }
+
+.ftr {
+  margin-top: 9pt; border-top: 0.5pt solid var(--rule);
+  padding-top: 3.5pt; font-size: 6.2pt; color: #aaa;
+  display: flex; justify-content: space-between;
+}
+
+.btn {
+  position: fixed; top: 14px; right: 18px;
+  background: var(--g); color: white; border: none;
+  padding: 9px 20px; border-radius: 7px; font-size: 13px;
+  font-weight: 600; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22); z-index: 999;
+}
+.btn:hover { background: var(--gm); }
+
+@media print {
+  @page { size: A4 portrait; margin: 10mm 11mm 11mm 11mm; }
+  body  { background: white; }
+  .page { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .btn  { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<button class="btn" onclick="window.print()">🖨 Drucken / Als PDF</button>
+
+<div class="page">
+
+<div class="hdr">
+  <div>
+    <h1>Dr. Rosenbrock – Prüfungsskript
+      <em>Strahlentherapie</em>
+      <em>Wahlfach</em>
+    </h1>
+    <div style="font-size:6.8pt;color:var(--mid);margin-top:2pt">
+      Direkte Antworten · aus 3 Protokollen (WS 2023/24) · M3
+    </div>
+  </div>
+  <div class="sub">
+    Sehr nett · gibt Eingrenzung im Vorgespräch · lässt ausreden · freundliche Atmosphäre<br>
+    <span style="color:var(--g);font-weight:700">Wahlfach STTH:</span> Physik tief (LQ-Modell, α/β, Compton!) &nbsp;·&nbsp; <span style="color:var(--g);font-weight:700">4. Fach:</span> fächerübergreifend + Onkologie
+  </div>
+</div>
+
+<div class="grid">
+
+
+  <!-- ══ Zeile 1 ══ -->
+  <div class="block">
+    <span class="lbl">LQ-Modell &amp; α/β-Wert</span>
+    <div class="card">
+      <div class="ct">Zellüberleben + α/β-Tabelle <span class="hot">★ Wahlfach – sehr genau gefragt!</span></div>
+      <div class="q">Tabelle mit Fraktionierungsmodell vorgelegt – LQ-Modell erklären?</div>
+      <div class="a"><b>SF = e<sup>−(αD + βD²)</sup></b><br>
+      <b>α (linear):</b> irreparable DSB durch EIN Strahlungsereignis. Dominiert bei hohen Dosen/Fraktion.<br>
+      <b>β (quadratisch):</b> reparable Schäden durch ZWEI Ereignisse. Dominiert bei kleinen Dosen → erzeugt die <b>Schulter</b> der Überlebenskurve.</div>
+      <div class="q">α/β-Wert – Definition und Werte?</div>
+      <div class="a">Dosis in Gy, bei der α·D = β·D² → <b>α/β = D</b> (beide Komponenten gleich groß).</div>
+      <table>
+        <tr><th>Gewebetyp</th><th>α/β</th><th>Konsequenz</th></tr>
+        <tr><td>Frühreagierend (Tumor, Mukosa, Haut)</td><td><b>~10 Gy</b></td><td>Wenig sensitiv für Fraktionsgröße</td></tr>
+        <tr><td>Spätreagierend (Rückenmark, Lunge, Niere)</td><td><b>~3 Gy</b></td><td>Sehr sensitiv! Kleine Fraktionen schützen</td></tr>
+        <tr><td>Prostatakarzinom (Ausnahme!)</td><td><b>~1,5 Gy</b></td><td>Verhält sich wie Spätgewebe → Hypofraktionierung wirkt besser auf Tumor</td></tr>
+        <tr><td>Mammakarzinom</td><td><b>~4 Gy</b></td><td>Rechtfertigt 15×2,67 Gy-Schema</td></tr>
+      </table>
+      <div class="ok">Je niedriger der α/β-Wert, desto empfindlicher auf Fraktionsgröße (nicht Gesamtdosis!). Kleine Fraktionen schonen Spätgewebe relativ mehr als den Tumor.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">4 Rs der RT &amp; Fraktionierungsarten</span>
+    <div class="card">
+      <div class="ct">Warum fraktionieren? <span class="hot">★ Wahlfach</span></div>
+      <ul class="c">
+        <li><b>Repair:</b> Normalgewebe repariert subletale DNA-Schäden besser als Tumor. Mind. <b>6h Pause</b> zwischen Fraktionen.</li>
+        <li><b>Repopulation:</b> Tumorzellen teilen sich ab ~4. Woche beschleunigt. Behandlungszeit <b>so kurz wie möglich!</b></li>
+        <li><b>Redistribution:</b> G2/M = strahlensensibelste Phase. Fraktionierung ↑ Trefferwahrscheinlichkeit.</li>
+        <li><b>Reoxygenierung:</b> Hypoxische Zellen sind ~3× resistenter (OER=3). Nach RT rücken sie an Gefäße → reoxygeniert → nächste Fraktion trifft sie besser.</li>
+        <li><b>Radiosensibilität</b> (5. R): intrinsische Empfindlichkeit (ATM-Mutation → KI für RT!).</li>
+      </ul>
+      <table>
+        <tr><th>Schema</th><th>Dosis/Fr.</th><th>Indikation</th></tr>
+        <tr><td><b>Konventionell</b></td><td>1,8–2 Gy/d</td><td>Standard kurativ: HNO, Lunge, Rektum</td></tr>
+        <tr><td><b>Moderat hypofraktioniert</b></td><td>2,5–3,5 Gy/d</td><td>Mamma (15×2,67 Gy), Prostata (20×3 Gy)</td></tr>
+        <tr><td><b>SBRT/SABR</b></td><td>6–20 Gy/d</td><td>Früh-NSCLC, Knochen-/Lebermetastasen</td></tr>
+        <tr><td><b>Palliation Einzeit</b></td><td>8 Gy</td><td>Knochenmetastasen, Schmerzbestrahlung</td></tr>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 2 ══ -->
+  <div class="block">
+    <span class="lbl">Physik: Photo / Compton / Paarbildung</span>
+    <div class="card">
+      <div class="ct">Was dominiert im Linearbeschleuniger? <span class="hot">★ Wahlfach – sofort antworten!</span></div>
+      <table>
+        <tr><th>Effekt</th><th>Energie</th><th>Mechanismus &amp; Relevanz</th></tr>
+        <tr><td><b>Photoeffekt</b></td><td>&lt;0,1 MeV</td><td>Photon vollständig absorbiert → Photoelektron. Stark Z-abhängig (Z³/E³) → Knochen absorbiert viel mehr! Nur Diagnostik/Orthovolt.</td></tr>
+        <tr><td><b>Comptoneffekt ✓</b></td><td>0,1–10 MeV</td><td><mark>Dominiert im Linac (6–18 MV)!</mark> Kaum Z-abhängig → homogene Dosisverteilung in Knochen + Weichteilen.</td></tr>
+        <tr><td><b>Paarbildung</b></td><td>&gt;1,02 MeV</td><td>Photon → e⁻ + e⁺. Z²-abhängig. Erst ab ~10 MeV relevant.</td></tr>
+      </table>
+      <div class="danger"><b>„Was dominiert im Linac?"</b> → <b>Comptoneffekt</b> – sofort und ohne Zögern! Kein Z-Unterschied Knochen/Weichteile → homogene Dosis.</div>
+      <div class="q">Parallele vs. serielle Organe?</div>
+      <div class="a"><b>Seriell:</b> Ausfall eines Segments → Ausfall der Funktion. Limitierend: <b>D<sub>max</sub></b>. Beispiele: Rückenmark (D<sub>max</sub> &lt;45–50 Gy), Ösophagus, Dünndarm.<br>
+      <b>Parallel:</b> Rest übernimmt Funktion. Limitierend: <b>D<sub>mean</sub></b> oder V<sub>x</sub>. Beispiele: Lunge (V20 &lt;30–35%), Leber (D<sub>mean</sub> &lt;30 Gy), Parotis (D<sub>mean</sub> &lt;26 Gy).</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Bestrahlungsvolumina &amp; DVH</span>
+    <div class="card">
+      <div class="ct">GTV / CTV / PTV / ITV · Isodose · DVH · TD 5/5 <span class="hot">★ Wahlfach</span></div>
+      <div class="a"><b>GTV</b> (Gross Tumor Volume): makroskopisch sichtbarer Tumor in der Bildgebung.<br>
+      <b>CTV</b> (Clinical Target Volume): GTV + Saum für mikroskopische Ausbreitung.<br>
+      <b>ITV</b> (Internal Target Volume): CTV + interne Bewegung (z.B. Atemexkursion).<br>
+      <b>PTV</b> (Planning Target Volume): CTV/ITV + Lagerungs- + Bewegungsunsicherheiten → eigentliches Bestrahlungsvolumen.</div>
+      <div class="q">Isodose + DVH + TD 5/5?</div>
+      <div class="a"><b>Isodose:</b> Linie/Fläche gleicher Dosis. 100%-Isodose = verschriebene Dosis. Standard: PTV von <b>95–107%</b> umschlossen.<br>
+      <b>DVH:</b> zeigt für jedes Organ welcher Volumenanteil welche Dosis erhält. Direkte Ablesung: V20 Lunge, D<sub>mean</sub> Parotis, D<sub>max</sub> Rückenmark.<br>
+      <b>TD 5/5:</b> Dosis, die bei <b>5%</b> der Patienten in <b>5 Jahren</b> eine schwere Komplikation verursacht. Rückenmark TD 5/5 = 45 Gy.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 3 ══ -->
+  <div class="block">
+    <span class="lbl">Nebenwirkungen Bestrahlung Kopf-Hals</span>
+    <div class="card">
+      <div class="ct">Akute + späte Strahlenfolgen <span class="hot">★ Protokoll</span></div>
+      <div class="q">Akute NW + Mundinspektion (Rosenbrock fragt!)?</div>
+      <div class="a"><b>Mukositis:</b> Beginn nach 1–2 Wo. Grad 3 (konfluierende Pseudomembranen) → <b>PEG-Indikation!</b> Therapie: NaCl-Spülung, Analgesie, Antimykotika bei Candida.<br>
+      <b>Xerostomie:</b> Parotis D<sub>mean</sub> &gt;26 Gy → irreversible Mundtrockenheit + Kariesrisiko↑. IMRT schont kontralaterale Parotis.<br>
+      <b>Radiodermatitis:</b> Erythem → feuchte Epitheliolyse. Grad 3 → RT-Pause.<br>
+      <b>Osteoradionekrose (UK):</b> Endarteritis → avaskuläre Nekrose. Auslöser: Zahnextraktion nach RT! → Zahnsanierung <b>vor</b> RT obligat!<br>
+      <b>Mundinspektion:</b> Lippen → Zähne/Gingiva → Mundboden → Wangen → Gaumen → Uvula → Tonsillen → Zunge.</div>
+      <div class="q">Akut vs. spät – zeitlicher Verlauf?</div>
+      <div class="a"><b>Akut (≤90 d):</b> frühreagierende Gewebe (α/β ~10 Gy) – meist reversibel.<br>
+      <b>Subakut:</b> Lhermitte-Zeichen (elektrisierende Missempfindung bei Kopfbeugung nach HWS-RT) – selbstlimitierend!<br>
+      <b>Spät (&gt;6 Mo.):</b> spätreagierende Gewebe (α/β ~3 Gy) – oft irreversibel, fraktionierungssensibel!</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">RT-Notfall: Spinale Kompression</span>
+    <div class="card">
+      <div class="ct">Intraspinaler Tumor – sofortiges Handeln <span class="hot">★ Protokoll</span></div>
+      <div class="q">Was sofort geben? Welches Präparat, welche Dosierung?</div>
+      <div class="a">Sofort: <b>Dexamethason <mark>24–40 mg i.v.</mark></b> als Bolus (Stoßtherapie) → anti-ödematös, verbessert Neurologie innerhalb Stunden. Danach Erhaltung 4–8 mg/6h.<br>
+      Dann: <b>Notfall-MRT Wirbelsäule</b> (T2, gesamtes Rückenmark!).</div>
+      <div class="q">Was kann noch passieren? Conus vs. Cauda?</div>
+      <div class="a"><b>Radikulär:</b> einseitige Ausfälle entsprechend Dermatom/Myotom.<br>
+      <b>Querschnitt:</b> bilaterale motorische + sensible Ausfälle unterhalb der Läsion.<br>
+      Ateminsuffizienz bei C3–C5-Kompression (N. phrenicus!).</div>
+      <table>
+        <tr><th>Conus medullaris (S2–S5)</th><th>Cauda equina (L2–S5)</th></tr>
+        <tr><td>Keine Parese! (motorische Fasern abgegangen)</td><td><b>Schlaffe Paraparese</b> (peripher)</td></tr>
+        <tr><td>Reithosenanästhesie, <b>symmetrisch</b></td><td>Reithosenanästhesie, <b>asymmetrisch</b></td></tr>
+        <tr><td>Atonische Blase, Inkontinenz</td><td>Atonische Blase, Inkontinenz</td></tr>
+      </table>
+      <div class="tip"><b>Merkhilfe:</b> Conus = symmetrisch, keine Parese. Cauda = asymmetrisch, schlaffe Paresen.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 4 ══ -->
+  <div class="block">
+    <span class="lbl">CT &amp; MRT – Bildgebung beschreiben</span>
+    <div class="card">
+      <div class="ct">CT-Thorax RF + MRT T1/T2 <span class="hot">★ Protokoll</span></div>
+      <div class="q">CT-Thorax Raumforderung – strukturiert beschreiben?</div>
+      <div class="a">Technische Qualität (KM? Atemphase?) → Lunge → Pleura → Mediastinum/LK → Herz → Knochen → Weichteile.<br>
+      RF: <b>Lokalisation</b> (zentral vs. peripher) · <b>Größe</b> (cm) · <b>Rand</b> (glatt / lobuliert / <b>spiculiert</b> = maligne!) · <b>Dichte</b> (solide/GGO) · <b>Nekrose</b> · <b>LK</b> (&gt;1 cm Kurzachse = pathologisch).<br>
+      <b>Standard-Schnittebene = Axialschnitt</b> (= Transversalebene). Rosenbrock korrigiert: „Nein, Axialschnitt!"</div>
+      <div class="q">MRT T1 vs. T2 + Hirntumor-Zeichen?</div>
+      <div class="a"><b>T1:</b> Fett = hell · Wasser = dunkel · mit KM: Anreicherung = hell (Blut-Hirn-Schranke↓).<br>
+      <b>T2/FLAIR:</b> Wasser/Ödem = hell · FLAIR unterdrückt Liquor → periventrikulär besser sichtbar.<br>
+      <b>Hirnmetastase:</b> T1+KM: ring- oder solide Anreicherung. T2: ausgedehntes perifokales Ödem.<br>
+      <b>Glioblastom:</b> <mark>girlandenförmige KM-Anreicherung</mark> + zentrale Nekrose. FLAIR-Zone &gt; KM-Zone (Infiltration!).</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Bronchialkarzinom</span>
+    <div class="card">
+      <div class="ct">SCLC vs. NSCLC · Staging · Therapie <span class="hot">★ Protokoll</span></div>
+      <div class="a"><b>NSCLC (~85%):</b> Adeno-CA (peripher, Nichtraucher, EGFR/ALK) · Plattenepithel-CA (zentral, Raucher, Kaverne) · großzellig.<br>
+      <b>SCLC (~15%):</b> zentral/hilär, neuroendokrin, frühe Metastasierung. Paraneoplastisch: SIADH, Lambert-Eaton.</div>
+      <div class="q">Diagnosesicherung + Therapie NSCLC?</div>
+      <div class="a">Zentral → Bronchoskopie + EBUS. Peripher → CT-gesteuerte transthorakale Biopsie.<br>
+      <b>Stadium I–II:</b> Chirurgie. Inoperabel → <b>SBRT kurativ!</b><br>
+      <b>Stadium III:</b> simultane Radiochemotherapie (60–66 Gy + Cisplatin) → Durvalumab Erhaltung.<br>
+      <b>Stadium IV:</b> Pembrolizumab (PD-L1 ≥50%), EGFR → Osimertinib, ALK → Alectinib.</div>
+      <div class="q">SCLC – Limited vs. Extensive?</div>
+      <div class="a"><b>Limited:</b> simultane Radiochemotherapie + <b>PCI</b> (prophylaktische Ganzhirnbestrahlung) bei CR.<br>
+      <b>Extensive:</b> Immunchemotherapie (Atezolizumab + Carbo/Etoposid), RT palliativ.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 5 ══ -->
+  <div class="block">
+    <span class="lbl">Glioblastom &amp; Hirnmetastasen + Hirndruck</span>
+    <div class="card">
+      <div class="ct">MRT-Bild + Cushing-Trias + Therapie <span class="hot">★ Protokoll</span></div>
+      <div class="q">Hirndruckzeichen + Cushing-Trias?</div>
+      <div class="a">Kopfschmerzen (morgens, Husten verstärkt) · Übelkeit/Erbrechen nüchtern · Vigilanzminderung · Stauungspapille · Pupillenstauung (CN-III-Kompression = Einklemmung!).<br>
+      <b>Cushing-Trias:</b> <mark>Hypertonie + Bradykardie + irreguläre Atmung</mark> = transtentorielle Herniation → absoluter Notfall!<br>
+      Sofort: <b>Dexamethason 24–40 mg i.v.</b></div>
+      <div class="q">Glioblastom – Stupp-Schema?</div>
+      <div class="a">Max. Resektion + <b>60 Gy/30 Fr RT</b> + simultanes Temozolomid (TMZ) → danach TMZ-Erhaltung 6 Zyklen. <b>MGMT-Methylierung</b> = besseres Ansprechen!</div>
+      <div class="q">Hirnmetastasen – Therapie?</div>
+      <div class="a">1–3 Metastasen + guter AZ → <b>SRS/SBRT</b> (stereotaktisch) oder Resektion + adj. RT.<br>
+      Multiple/diffuse Aussaat → <b>Ganzhirnbestrahlung (WBRT)</b> 30 Gy/10 Fr palliativ.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Bluttransfusion &amp; Blutgruppen</span>
+    <div class="card">
+      <div class="ct">Ablauf + ABO + UAWs <span class="hot">★ Protokoll Tag 1</span></div>
+      <div class="q">Wie läuft eine Transfusion ab?</div>
+      <div class="a">1. Blutgruppe + Kreuzprobe. 2. EK bereitstellen (ABO + Rh-kompatibel). 3. <b>Bedside-Test obligat!</b> (ABO-Test direkt am Patientenbett vor jeder Transfusion!). 4. Langsam starten (erste 15 min Beobachtung!). 5. Vitalzeichen überwachen. 6. Dokumentation.</div>
+      <div class="q">Blutgruppen + Rhesusfaktor?</div>
+      <div class="a"><b>A:</b> Antigen A, Anti-B · <b>B:</b> Antigen B, Anti-A · <b>AB:</b> A+B, keine AK → <mark>Universalempfänger</mark> · <b>0:</b> keine Antigene, Anti-A+B → <mark>Universalspender</mark>.<br>
+      <b>Rh−-Frau</b> darf kein Rh+-Blut! → Sensibilisierung → Morbus haemolyticus neonatorum in Folgeschwangerschaft.</div>
+      <div class="q">UAWs?</div>
+      <div class="a"><b>Hämolytische Reaktion (akut):</b> ABO-Inkompatibilität → intravasale Hämolyse, RR↓, Fieber, Rückenschmerz → <mark>sofort stoppen!</mark><br>
+      <b>FNHTR</b> (häufigste): febrile nicht-hämolytische Reaktion, Fieber/Schüttelfrost.<br>
+      TRALI · TACO · allergische Reaktion · Alloimmunisierung.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 6 – volle Breite ══ -->
+  <div class="block-wide">
+    <span class="lbl">High-Yield Fallen &amp; Häufigste Themen nach Protokollfrequenz</span>
+    <div class="card">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8pt;">
+        <div>
+          <div class="ct" style="margin-bottom:4pt">Diese Antworten kosten Punkte wenn falsch</div>
+          <ul class="c">
+            <li><mark><b>Comptoneffekt dominiert im Linac</b></mark> – sofort antworten!</li>
+            <li><b>α/β niedrig (~3 Gy)</b> = sensitiv für Fraktionsgröße (Spätgewebe). Prostata ~1,5 Gy!</li>
+            <li><b>Axialschnitt</b> = Transversalebene (Rosenbrock korrigiert auf „Axialschnitt"!)</li>
+            <li><b>Dexamethason spinale Kompression:</b> 24–40 mg Bolus i.v. sofort!</li>
+            <li><b>Conus</b> = symmetrisch, keine Parese · <b>Cauda</b> = asymmetrisch, schlaffe Paresen</li>
+            <li><b>MGMT-Methylierung</b> beim GBM = besseres Ansprechen auf Temozolomid</li>
+            <li><b>PCI beim SCLC</b> nur bei kompletter Remission!</li>
+            <li><b>Bedside-Test</b> vor jeder Transfusion obligat!</li>
+            <li><b>Rucksackprothese (FET) = Frozen</b> = gestenteter Anteil in der Descendens</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ct" style="margin-bottom:4pt">Priorisierung nach Protokollfrequenz</div>
+          <ol class="c">
+            <li><b>LQ-Modell + α/β-Wert</b> (sehr genau gefragt als Wahlfach!)</li>
+            <li><b>Photo/Compton/Paarbildung</b> – was dominiert im Linac?</li>
+            <li><b>4 Rs der Strahlentherapie</b></li>
+            <li><b>GTV/CTV/PTV + DVH + Isodose</b></li>
+            <li><b>Parallele vs. serielle Organe (D<sub>max</sub> vs. D<sub>mean</sub>)</b></li>
+            <li><b>Spinale Kompression</b> – Dexamethason-Dosierung!</li>
+            <li><b>Conus vs. Cauda equina</b></li>
+            <li><b>CT Thorax RF beschreiben + Bronchial-CA</b></li>
+            <li><b>Glioblastom Stupp-Schema + MGMT</b></li>
+            <li><b>Bluttransfusion Ablauf + UAWs</b> (Tag 1-Klassiker!)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div><!-- /grid -->
+
+<div class="ftr">
+  <span>M3-Prüfungsskript · Dr. Rosenbrock (Strahlentherapie/Wahlfach) · aus 3 Protokollen WS 2023/24</span>
+  <span>Alle Angaben nach bestem Wissen · keine Gewähr · Stand 2025</span>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>

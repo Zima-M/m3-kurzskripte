@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharma – Prüfungsskript A4</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --g:   #5b2c82; --gm:  #7d3c98; --gl:  #f5edf6;
+  --gb:  #c39bd3; --ink: #1c2833; --mid: #4a5568; --rule:#d7bde2;
+}
+body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8pt; line-height: 1.42; color: var(--ink); background: #e8e8e8; }
+.page { width: 210mm; margin: 8mm auto; padding: 11mm 12mm 12mm; background: white; box-shadow: 0 2px 14px rgba(0,0,0,0.18); }
+.hdr { border-bottom: 2.5pt solid var(--g); padding-bottom: 5pt; margin-bottom: 8pt; display: flex; justify-content: space-between; align-items: flex-end; }
+.hdr h1 { font-size: 12.5pt; font-weight: 800; color: var(--g); line-height: 1.2; }
+.hdr h1 em { font-style: normal; font-size: 7pt; font-weight: 700; background: var(--g); color: white; padding: 1.5pt 6pt; border-radius: 3pt; margin-left: 5pt; vertical-align: middle; }
+.hdr .sub { font-size: 6.8pt; color: var(--mid); text-align: right; line-height: 1.55; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; }
+.block-wide { grid-column: 1 / -1; page-break-inside: avoid; break-inside: avoid; }
+.block { page-break-inside: avoid; break-inside: avoid; }
+.lbl { display: block; font-size: 6.3pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1pt; color: white; background: var(--g); padding: 2.5pt 6pt; border-radius: 3pt 3pt 0 0; }
+.card { border: 0.5pt solid var(--gb); border-left: 2.5pt solid var(--g); border-radius: 0 3pt 3pt 3pt; padding: 5pt 6pt 4pt 5pt; background: white; }
+.ct { font-size: 8.2pt; font-weight: 700; color: var(--g); border-bottom: 0.5pt solid var(--rule); padding-bottom: 2pt; margin-bottom: 3pt; line-height: 1.3; }
+.ct .hot { font-size: 6pt; font-weight: 700; background: var(--gl); color: var(--g); padding: 1pt 4pt; border-radius: 2pt; margin-left: 4pt; vertical-align: middle; }
+.q { font-size: 7.6pt; font-style: italic; color: var(--mid); border-left: 1.8pt solid var(--gm); padding-left: 4pt; margin: 2.5pt 0 1.5pt; line-height: 1.35; }
+.a { font-size: 7.8pt; line-height: 1.48; padding-left: 1pt; margin-bottom: 2.5pt; }
+.a b { font-weight: 700; }
+.a br { display: block; margin-top: 1.2pt; }
+table { width: 100%; border-collapse: collapse; font-size: 7.2pt; margin: 2.5pt 0; page-break-inside: avoid; break-inside: avoid; }
+th { background: var(--gl); font-weight: 700; padding: 2pt 3.5pt; border: 0.5pt solid var(--gb); text-align: left; }
+td { padding: 1.8pt 3.5pt; border: 0.5pt solid #d7bde2; vertical-align: top; line-height: 1.36; }
+tr:nth-child(even) td { background: #fdf8ff; }
+ul.c, ol.c { padding-left: 10pt; margin: 2pt 0 2.5pt; }
+ul.c li, ol.c li { font-size: 7.8pt; line-height: 1.4; margin-bottom: 1.5pt; }
+.tip { background: #fffbea; border-left: 2pt solid #c9a800; padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0; font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #4a3800; }
+.warn { background: #fef5ec; border-left: 2pt solid #e67e22; padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0; font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #6e3200; }
+.danger { background: #fef2f0; border-left: 2pt solid #c0392b; padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0; font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #7b1f1f; }
+mark { background: #e8daef; padding: 0 1.5pt; border-radius: 1pt; }
+mark.r { background: #fadbd8; }
+.ftr { margin-top: 9pt; border-top: 0.5pt solid var(--rule); padding-top: 3.5pt; font-size: 6.2pt; color: #aaa; display: flex; justify-content: space-between; }
+.btn { position: fixed; top: 14px; right: 18px; background: var(--g); color: white; border: none; padding: 9px 20px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.22); z-index: 999; }
+.btn:hover { background: var(--gm); }
+@media print {
+  @page { size: A4 portrait; margin: 10mm 11mm 11mm 11mm; }
+  body { background: white; }
+  .page { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .btn { display: none !important; }
+}
+</style>
+</head>
+<body>
+<button class="btn" onclick="window.print()">🖨 Drucken / Als PDF</button>
+<div class="page">
+
+<div class="hdr">
+  <div>
+    <h1>PD Dr. Sharma – Prüfungsskript <em>HNO</em></h1>
+    <div style="font-size:6.8pt;color:var(--mid);margin-top:2pt">Direkte Antworten · aus 4 Protokollen (SS 2024) · M3</div>
+  </div>
+  <div class="sub">
+    Sehr nett · gibt Nachfragen · bringt Instrumente mit (70°-Optik, Stimmgabel, Frenzelbrille, Otoskop, Spatel)<br>
+    Tag 1: LK tasten + Mundinspektion + Laryngoskopie · Tag 2: 3 Bildfälle pro Prüfling
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- ══ DIAGNOSTIK / TAG 1 INSTRUMENTE ══ -->
+  <div class="block">
+    <span class="lbl">Laryngoskopie &amp; Winkeloptiken</span>
+    <div class="card">
+      <div class="ct">Arten + Winkel + Alternative <span class="hot">★ jedes Protokoll</span></div>
+      <div class="q">Welche Arten der Laryngoskopie gibt es? Welche Winkeloptiken? Alternative?</div>
+      <div class="a"><b>Indirekt (Sharma-Standard!):</b> <mark>70°-Optik transoral</mark> → Larynx von oben. Stimmlippen, Supraglottis, Subglottis.<br>
+      <b>Flexibel</b> (Alternative zu starr): transnasal, Schluckakt beurteilbar, bei eingeschränkter Mundöffnung.<br>
+      <b>Direkt</b> (in Narkose): Mikrolaryngoskopie, Biopsie, Fremdkörper, Panendoskopie.</div>
+      <table>
+        <tr><th>Winkel</th><th>Einsatz</th></tr>
+        <tr><td>0°</td><td>Nase, Oropharynx</td></tr>
+        <tr><td>30°</td><td>NNH-Endoskopie (FESS)</td></tr>
+        <tr><td><b>70°</b></td><td><mark><b>Larynx transoral ← Sharma-Standard!</b></mark></td></tr>
+        <tr><td>90°</td><td>Nasopharynx / Epipharynx</td></tr>
+      </table>
+      <div class="tip"><b>Panendoskopie</b> = Direktlaryngo- + Tracheo- + Ösophagoskopie → Tumorsuche (CUP, Zweitkarzinom).</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Untersuchungstechniken – Spekulum &amp; Instrumente</span>
+    <div class="card">
+      <div class="ct">Nasenspiegel, Otoskop, Laryngoskop – korrekte Handhabung <span class="hot">★ Tag 1 Praxis</span></div>
+      <div class="q">Nasenspiegel/Spekulum – worauf achten?</div>
+      <div class="a">Spekulum vorsichtig einführen. <mark>Nicht ans Septum drängen!</mark> (sehr schmerzempfindlich → Reflextachykardie). Spekulum leicht lateral halten. Inspektion: Schleimhaut · Septumdeviation · Polypen · Blutungsquelle (Locus Kiesselbachi anterior!).</div>
+      <div class="q">Otoskop – korrekte Technik?</div>
+      <div class="a">Ohrmuschel beim Erwachsenen <b>nach hinten-oben</b> ziehen → Gehörgang begradigen. Otoskop mit kleinem Finger am Kopf abstützen (Schutz vor Stoß!). Kleinsten passenden Trichter wählen.</div>
+      <div class="q">70°-Optik Laryngoskop – Sharma demonstriert live!</div>
+      <div class="a">Patient Mund weit öffnen, Zunge herausstrecken. Optik transoral einführen, nicht berühren. Beurteilung: Stimmlippen (Mobilität beidseitig!), Supraglottis, Aritenoidregion, Subglottis. Biopsie-Verdacht → Panendoskopie in Narkose.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">LK Kopf-Hals &amp; Mundinspektion</span>
+    <div class="card">
+      <div class="ct">Tag 1 – explizit aus Protokoll <span class="hot">★ Tag 1 Praxis</span></div>
+      <div class="q">LK-Palpation systematisch?</div>
+      <div class="a">Seitenvergleichend. Größe (&gt;1 cm pathologisch) · Konsistenz · Verschieblichkeit (fixiert = maligne) · Druckschmerz.<br>
+      submental · submandibulär · juguläre Level II–III · hinteres Dreieck (V) · präaurikulär · retroaurikulär · <b>supraklavikulär = Virchow-LK!</b></div>
+      <div class="q">Mundinspektion + Brodsky-Grad?</div>
+      <div class="a">Lippen → Zähne/Gingiva → Mundboden → Wangenschleimhäute → Gaumen → Uvula → Tonsillen → Zunge.<br>
+      <b>Brodsky I°–IV°</b> (IV° = berühren Mittellinie „Kissing tonsils").<br>
+      <b>PTA:</b> kloßige Sprache · Trismus · <b>Uvula-Deviation zur Gegenseite</b>.</div>
+    </div>
+  </div>
+
+  <!-- ══ OHR / OTOLOGIE ══ -->
+  <div class="block">
+    <span class="lbl">Weber &amp; Rinne – Stimmgabelversuche</span>
+    <div class="card">
+      <div class="ct">Sharma bringt Stimmgabel (512 Hz) mit <span class="hot">★ Protokoll live!</span></div>
+      <div class="q">Weber-Versuch?</div>
+      <div class="a">Stimmgabel auf <b>Mitte der Stirn/Vertex</b>.<br>
+      Lateralisation zur <b>kranken Seite</b> = Schallleitungs-SH (OMA, Paukenerguss, Otosklerose).<br>
+      Lateralisation zur <b>gesunden Seite</b> = SENSH (Hörsturz, Akustikusneurinom).</div>
+      <div class="q">Rinne-Versuch?</div>
+      <div class="a">Stimmgabel auf <b>Mastoid</b> (KL) → wenn nicht mehr hörbar: vor das Ohr (LL).<br>
+      <b>Rinne positiv</b> (LL &gt; KL) = Normal oder SENSH.<br>
+      <b>Rinne negativ</b> (KL &gt; LL) = <mark>Schallleitungs-SH!</mark> (Mittelohrproblem).</div>
+      <div class="tip"><b>Merkhilfe:</b> Rinne positiv = Innenohr intakt. Rinne negativ = Mittelohrstörung.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Frenzelbrille – Nystagmusdiagnostik</span>
+    <div class="card">
+      <div class="ct">Peripher vs. zentral <span class="hot">★ Sharma bringt sie mit!</span></div>
+      <div class="q">Was ist die Frenzelbrille? Warum kein Fixieren?</div>
+      <div class="a"><b>+20 Dioptrien + Beleuchtung</b> → Patient kann nicht fixieren → Fixationssuppression des Nystagmus aufgehoben → peripherer Nystagmus sichtbar!</div>
+      <table>
+        <tr><th></th><th>Peripher (Labyrinth)</th><th>Zentral (Hirnstamm)</th></tr>
+        <tr><td><b>Richtung</b></td><td>Konstant (zur gesunden Seite)</td><td><b>Richtungswechselnd</b></td></tr>
+        <tr><td><b>Erschöpflichkeit</b></td><td>Erschöpflich</td><td>Nicht erschöpflich</td></tr>
+        <tr><td><b>Fixation</b></td><td>Unterdrückt Nystagmus</td><td>Keine Suppression</td></tr>
+        <tr><td><b>Begleitsymptome</b></td><td>Übelkeit, kein Fokal-Defizit</td><td>Ataxie, Dysarthrie, Diplopie!</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Hörsturz &amp; Tonaudiogramm</span>
+    <div class="card">
+      <div class="ct">Audiogramm beschreiben + Therapie <span class="hot">★ Protokoll</span></div>
+      <div class="q">Tonaudiogramm systematisch beschreiben?</div>
+      <div class="a">1. Lateralität · 2. Ausmaß (leicht 25–40 / mittel 41–70 / schwer 71–90 / hochgradig &gt;90 dB) · 3. Typ (SL: Air-Bone-Gap; SENSH: Luft + Knochen parallel) · 4. Frequenzbeteiligung.</div>
+      <table>
+        <tr><th>Diagnose</th><th>Muster</th></tr>
+        <tr><td><b>Hörsturz</b></td><td>Einseitig, SENSH, kein Air-Bone-Gap</td></tr>
+        <tr><td><b>Presbyakusis</b></td><td>Beidseitig, Hochtonabfall ab 2–4 kHz</td></tr>
+        <tr><td><b>OMA/Paukenerguss</b></td><td>SL: <b>Air-Bone-Gap!</b></td></tr>
+        <tr><td><b>Otosklerose</b></td><td>SL + Carhart-Kerbe bei 2 kHz</td></tr>
+      </table>
+      <div class="q">Hörsturz – Therapie?</div>
+      <div class="a"><b>Prednisolon</b> 1 mg/kg/d × 7–10 d. Spontanheilung ~50%. MRT zum Ausschluss <b>Akustikusneurinom!</b></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Otoskopie</span>
+    <div class="card">
+      <div class="ct">Trommelfell-Befunde <span class="hot">★ Protokoll</span></div>
+      <div class="q">Technik?</div>
+      <div class="a">Ohrmuschel beim Erwachsenen <b>nach hinten-oben</b> ziehen → Gehörgang begradigen → Otoskop einführen.</div>
+      <table>
+        <tr><th>Befund</th><th>Diagnose</th></tr>
+        <tr><td>Perlgrau, glänzend, Lichtreflex (5 Uhr re / 7 Uhr li)</td><td>Normal</td></tr>
+        <tr><td>Gering gerötet, Lichtreflex ↓, Spiegelbildung, TF intakt</td><td>Seröse OMA</td></tr>
+        <tr><td>Stark gerötet, <b>vorgewölbt</b>, Lichtreflex fehlend</td><td>Eitrige OMA</td></tr>
+        <tr><td>Pulsierendes Sekret, Schmerz nachlassend</td><td>TF perforiert</td></tr>
+        <tr><td>Bernsteinfarbenes TF</td><td>Paukenerguss</td></tr>
+        <tr><td>Bläschen im Gehörgang + Fazialisparese</td><td>Zoster oticus → Aciclovir!</td></tr>
+      </table>
+      <div class="danger"><b>Einseitiger Paukenerguss Erwachsener</b> → immer Nasopharynx-CA ausschließen!</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Otitis media &amp; Trommelfell-Bildbefundung</span>
+    <div class="card">
+      <div class="ct">OMA-Stadien + Bildbefundung Struktur <span class="hot">★ Tag 2 Bilder</span></div>
+      <div class="q">Bildbefundung strukturiert – wie vorgehen?</div>
+      <div class="a"><b>Immer:</b> Beschreiben → Diagnose → DD → Diagnostik → Therapie.<br>
+      Beschreiben: Lokalisation · Farbe/Transparenz · Lichtreflex · Trommelfellstellung (intakt/perforiert/vorgewölbt) · Sekret.</div>
+      <table>
+        <tr><th>Befund</th><th>Diagnose</th><th>Therapie</th></tr>
+        <tr><td>Stark gerötet, <b>vorgewölbt</b>, Lichtreflex fehlend</td><td>Eitrige OMA</td><td>Amoxicillin 3×/d 7d · ggf. Parazentese</td></tr>
+        <tr><td>Bernsteinfarbenes TF, Spiegelbildung</td><td>Paukenerguss (Serotympanon)</td><td>Abwarten 3 Mo. → Paukenröhrchen</td></tr>
+        <tr><td>Weiße Massen/Keratinflitter, Attic-Perforation (Pars flaccida)</td><td><mark>Cholesteatom!</mark></td><td>Immer chirurgisch (Tympanomastoidektomie)</td></tr>
+        <tr><td>Zentrale Perforation, trockene Ränder</td><td>TF-Perforation (chron. OMA)</td><td>Tympanoplastik</td></tr>
+      </table>
+      <div class="danger"><b>Cholesteatom:</b> Plattenepithel im Mittelohr → Knochendestruktion (Ossikelerosion, Fazialiskanal) → <mark>immer OP!</mark></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Mastoiditis</span>
+    <div class="card">
+      <div class="ct">Kind mit abstehender Ohrmuschel <span class="hot">★ Protokoll Bild</span></div>
+      <div class="q">Klinik + Therapie?</div>
+      <div class="a">Retroaurikuläre <b>Schwellung + Rötung + Druckschmerz</b> → Ohrmuschel nach vorne-unten abgedrückt. Fieber, rezidivierende OMA.<br>
+      CT: Destruktion Mastoidzellsepten.<br>
+      Therapie: i.v. Antibiose (Amoxicillin/Clavulansäure), Parazentese. Chirurgisch: <b>Mastoidektomie</b>.</div>
+      <div class="q">Komplikationen – Sharma will Bezold-Abszess hören!</div>
+      <div class="a"><b>Bezold-Abszess:</b> Eiter → Halsabszess entlang M. sternocleidomastoideus.<br>
+      <b>Fazialisparese</b> → <mark><b>sofortige Mastoidektomie!</b></mark><br>
+      Meningitis · Hirnabszess · Sinusthrombose · Labyrinthitis.<br>
+      <b>Gradenigo-Syndrom:</b> CN V + VI + OMA (Felsenbeinspitze).</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Felsenbeinfraktur &amp; otogene Komplikationen</span>
+    <div class="card">
+      <div class="ct">Fraktur + Komplikationen <span class="hot">★ Protokoll</span></div>
+      <div class="q">Felsenbeinfraktur – Klinik + Fazialisparese wann OP?</div>
+      <div class="a"><b>Längsbruch</b> (80%): entlang Felsbeinachse. Hämotympanon, TF-Riss, konduktive SH, Fazialisparese selten (20%).<br>
+      <b>Querbruch</b> (20%): quer zur Achse. Perilymphfistel, SENSH, Schwindel, Fazialisparese häufig (50%).<br>
+      <b>Sofortparese</b> (direkt nach Trauma) = Nervendurchtrennung → <mark>sofortige operative Dekompression!</mark><br>
+      <b>Spätparese</b> (Stunden später) = Ödem → konservativ (Kortikosteroide), meist reversibel.</div>
+      <div class="q">Otogene Komplikationen?</div>
+      <div class="a"><b>Bezold-Abszess:</b> Eiter → Halsabszess entlang SCM.<br>
+      <b>Fazialisparese</b> → sofortige Mastoidektomie + Fazialisfreilegung!<br>
+      <b>Sinusthrombose</b> (Sinus sigmoideus): Fieber, Papillenödem → Mastoidektomie + Antikoagulation.<br>
+      <b>Labyrinthitis</b>: Taubheit + Schwindel → OP + i.v. Antibiose.<br>
+      <b>Gradenigo-Syndrom:</b> CN V + VI betroffen (Gesichtsschmerz + Abduzensparese + OMA).</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Fazialisparese – peripher vs. zentral</span>
+    <div class="card">
+      <div class="ct">Stirn! Lagophthalmus! <span class="hot">★ Protokoll</span></div>
+      <table>
+        <tr><th></th><th>Zentral</th><th>Peripher</th></tr>
+        <tr><td><b>Stirn</b></td><td><b>Ausgespart!</b></td><td><mark><b>Mitbetroffen!</b></mark></td></tr>
+        <tr><td><b>Augenschluss</b></td><td>Möglich</td><td><b>Lagophthalmus!</b></td></tr>
+        <tr><td><b>Geschmack</b></td><td>Erhalten</td><td>Ageusie (Chorda tympani)</td></tr>
+        <tr><td><b>Ursachen</b></td><td>Schlaganfall, Tumor</td><td>Bell-Parese, Mastoiditis, Zoster, Parotistumor, Borrelien</td></tr>
+      </table>
+      <div class="q">DDs periphere Fazialisparese?</div>
+      <div class="a"><b>Bell-Parese</b> (häufigste!) → Prednisolon früh.<br>
+      <b>Zoster oticus</b> → Bläschen Gehörgang + Otalgie + Schwindel → Aciclovir + Prednisolon.<br>
+      <b>Mastoiditis</b> → sofortige Mastoidektomie!<br>
+      <b>Borreliose</b> → Doxycyclin.</div>
+    </div>
+  </div>
+
+  <!-- ══ NASE / NNH ══ -->
+  <div class="block">
+    <span class="lbl">Adenoide, EBV &amp; NNH-Verschattung</span>
+    <div class="card">
+      <div class="ct">Bildfälle Tag 2 <span class="hot">★ Protokoll Bild</span></div>
+      <div class="q">Kind: geöffneter Mund, laufende Nase, Mundatmung?</div>
+      <div class="a"><b>Fazies adenoidea</b> – Rachenmandelhyperplasie. Komplikationen: rezidivierende OMA, <b>Sprachentwicklungsverzögerung</b> (→ OP!). OP: Adenotomie ± Paukenröhrchen.</div>
+      <div class="q">Kind: Parotisschwellung + periorale Blässe + belegte Tonsillen?</div>
+      <div class="a"><b>EBV-Mononukleose</b> (DD: Scharlach, Mumps). Labor: Lymphozytose, atypische Lymphozyten, VCA-IgM. Therapie: symptomatisch. <mark><b>Keine Aminopenicilline!</b></mark> (Amoxicillin → Exanthem &gt;90%!). Sportverbot!</div>
+      <div class="q">Rö-NNH: einseitige Verschattung Sinus maxillaris?</div>
+      <div class="a">Nein, nicht so lassen! DD: Polyp, Tumor, dentogen, verlegtes Ostium. <mark><b>Biopsie obligat!</b></mark> – Malignität muss ausgeschlossen werden.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Sinusitische Komplikationen &amp; Chandler</span>
+    <div class="card">
+      <div class="ct">Orbitale + intrakranielle Komplikationen <span class="hot">★ Protokoll</span></div>
+      <div class="q">Chandler-Klassifikation – orbitale Komplikationen der Sinusitis?</div>
+      <div class="a">
+        <b>I:</b> Periorbitales Ödem (Lidschwellung) → antibiotisch.<br>
+        <b>II:</b> Orbitales Ödem.<br>
+        <b>III:</b> Subperiostaler Abszess → <mark>operative Drainage ab hier!</mark><br>
+        <b>IV:</b> Orbitaler Abszess → sofortige OP.<br>
+        <b>V:</b> Cavernöse Sinusthrombose → Notfall! Antibiose + Antikoagulation + OP.
+      </div>
+      <div class="q">Intrakranielle sinusitische Komplikationen?</div>
+      <div class="a"><b>Meningitis</b> · <b>Epiduraler/subduraler Abszess</b> · <b>Hirnabszess</b> · <b>Sinusthrombose</b> (Sinus cavernosus, sagittalis).<br>
+      Alle → sofortige neurochirurgische + HNO Mitbehandlung!</div>
+      <div class="tip"><b>Warnsymptome bei Sinusitis:</b> Lidschwellung · Doppelbilder · Chemosis · Visusminderung · Meningismus → sofort CT!</div>
+    </div>
+  </div>
+
+  <!-- ══ HALS / PHARYNX / LARYNX ══ -->
+  <div class="block">
+    <span class="lbl">Pseudokrupp vs. Epiglottitis</span>
+    <div class="card">
+      <div class="ct">Kinder-Atemwegnotfälle <span class="hot">★ Protokoll</span></div>
+      <table>
+        <tr><th></th><th>Pseudokrupp (viral)</th><th>Epiglottitis (bakt.)</th></tr>
+        <tr><td><b>Husten</b></td><td><b>Bellend, metallisch</b></td><td>Kein, kloßige Sprache</td></tr>
+        <tr><td><b>AZ</b></td><td>Mäßig beeinträchtigt</td><td><b>Toxisch, Speichelfluss</b></td></tr>
+        <tr><td><b>Fieber</b></td><td>Gering</td><td>Hoch &gt;39°C</td></tr>
+        <tr><td><b>Therapie</b></td><td>Frischluft, Dexamethason, ggf. Adrenalin inhal.</td><td><mark><b>Sofortintubation in Narkose!</b></mark> Cefotaxim i.v.</td></tr>
+      </table>
+      <div class="danger"><b>Epiglottitis:</b> kein Spatel, nicht hinlegen → Reflextod! Intubation immer in OP-Bereitschaft.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Halszysten &amp; Halsabszess</span>
+    <div class="card">
+      <div class="ct">Laterale + mediane Halszyste + Abszess <span class="hot">★ Protokoll Bild</span></div>
+      <div class="q">Sono: echofrei + dorsale Schallverstärkung seitlich am Hals?</div>
+      <div class="a"><b>Laterale Halszyste</b> – Relikt des <b>Sinus cervicalis</b> (2. Kiemenfurche). Prädilektionsstelle: <b>Vorderrand M. sternocleidomastoideus</b>.</div>
+      <div class="q">Mediane Halszyste – was mitresezieren?</div>
+      <div class="a">Relikt des <b>Ductus thyreoglossus</b>. Bewegt sich beim Schlucken. Sono: ektopes Schilddrüsengewebe suchen!<br>
+      <b>Sistrunk-OP:</b> Zyste + <mark>mittlerer Anteil des Zungenbeins</mark> → sonst hohes Rezidivrisiko.</div>
+      <div class="q">Halsabszess – Therapie + Komplikationen?</div>
+      <div class="a">Chirurgische Eröffnung + Drainage + i.v. Antibiose.<br>
+      <b>Mediastinitis</b> (deszendierende → Letalität bis 50%!) · Sepsis · Atemwegsverlegung.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Einseitige Halsschmerzen &amp; Pharynx-CA</span>
+    <div class="card">
+      <div class="ct">DD einseitige Halsschmerzen + Oropharynx-CA <span class="hot">★ Protokoll</span></div>
+      <div class="q">DD einseitige Halsschmerzen?</div>
+      <div class="a"><b>1. Peritonsillarabszess (PTA):</b> häufigste Ursache! Kloßige Sprache · Trismus · Uvula-Deviation zur Gegenseite · Odynophagie. Therapie: Punktion + Drainage + i.v. Antibiose.<br>
+      <b>2. Parapharyngealabszess:</b> tiefer, gefährlicher. CT obligat.<br>
+      <b>3. Tonsillitis/Peritonsilläres Ödem.</b><br>
+      <b>4. Pharynx-CA!</b> → <mark>Immer an Malignität denken bei persistierenden einseitigen Halsschmerzen (&gt;3 Wochen)!</mark></div>
+      <div class="q">Oropharynx-CA – Risikofaktoren + Workup?</div>
+      <div class="a"><b>Risikofaktoren:</b> Alkohol + Nikotin (synergetisch!), <b>HPV 16/18</b> (zunehmend häufigste Ursache, bessere Prognose!).<br>
+      <b>Workup:</b> HNO-KU + LK-Palpation → Sono + CT/MRT → <b>Panendoskopie</b> + Biopsie → HPV-Testung.<br>
+      <b>Referred pain Ohr</b> (Otalgie ohne Ohrbefund) bei Larynx/Pharynx-CA via CN X → immer Laryngoskopie!</div>
+    </div>
+  </div>
+
+  <!-- ══ ONKOLOGIE ══ -->
+  <div class="block">
+    <span class="lbl">Onkologie Kopf-Hals – LK-Metastase</span>
+    <div class="card">
+      <div class="ct">Vorgehen + Larynxkarzinom <span class="hot">★ Protokoll Bild</span></div>
+      <div class="q">CT Hals: große LK-Metastase – wie vorgehen?</div>
+      <div class="a">Anamnese (Nikotin, Alkohol, HPV) → vollständige HNO-KU → Sono Hals → CT/MRT mit KM + PET-CT → <b>Panendoskopie</b> + blinde Biopsien (Zungengrund, Pyriformissinus, Nasopharynx, Tonsille) → HPV-Testung.</div>
+      <div class="q">LK-Level → Primärtumor?</div>
+      <div class="a">Level I/II → Mundhöhle/Oropharynx · Level IV → Hypopharynx/Ösophagus · Level V → Nasopharynx · <b>Supraklavikulär li = Virchow-LK → GI-CA!</b></div>
+      <div class="q">Larynxkarzinom – glottisch vs. supraglottisch?</div>
+      <div class="a"><b>Glottisch (60–70%):</b> Heiserkeit früh → frühe Diagnose, gute Prognose.<br>
+      <b>Supraglottisch:</b> lange asymptomatisch → frühe bilaterale LK-Metastasen → schlechtere Prognose.<br>
+      <b>Heiserkeit &gt;3 Wochen</b> = immer HNO + Laryngoskopie!</div>
+    </div>
+  </div>
+
+  <!-- ══ ÜBERGREIFEND ══ -->
+  <div class="block">
+    <span class="lbl">Hirnnerven – HNO-relevante Übersicht</span>
+    <div class="card">
+      <div class="ct">CN I–XII mit HNO-Bezug <span class="hot">★ Protokoll</span></div>
+      <table>
+        <tr><th>CN</th><th>HNO-Relevanz</th><th>Ausfall</th></tr>
+        <tr><td><b>I</b></td><td>Riechen</td><td>Anosmie (Schädelbasistrauma, Tumor)</td></tr>
+        <tr><td><b>V</b></td><td>Sensibel Gesicht/NNH · motorisch Kaumuskulatur</td><td>Taubheit Gesicht · Trismus (PTA!)</td></tr>
+        <tr><td><b>VI</b></td><td>Gradenigo-Syndrom (Felsenbein-Apizitis)</td><td>Abduzensparese + OMA + Gesichtsschmerz</td></tr>
+        <tr><td><b>VII</b></td><td>Gesichtsmotorik · Chorda tympani (Geschmack)</td><td>Fazialisparese · Ageusie ant. 2/3 Zunge</td></tr>
+        <tr><td><b>VIII</b></td><td>Hören (Cochlearis) · Gleichgewicht (Vestibularis)</td><td>SENSH · Tinnitus · Schwindel</td></tr>
+        <tr><td><b>IX</b></td><td>Schlucken · Geschmack hint. 1/3 · Gaumenreflex</td><td>Schluckstörung · fehlender Gaumenreflex</td></tr>
+        <tr><td><b>X</b></td><td>N. recurrens → Stimmlippen · referred pain Ohr</td><td>Heiserkeit · Otalgie bei Larynx/Pharynx-CA</td></tr>
+        <tr><td><b>XI</b></td><td>SCM + Trapezius (Neck-Dissection-Komplikation!)</td><td>Schulterstand-Asymmetrie</td></tr>
+        <tr><td><b>XII</b></td><td>Zungenmotorik</td><td>Zungendeviation zur Läsionsseite</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ HIGH-YIELD ══ -->
+  <div class="block-wide">
+    <span class="lbl">High-Yield Fallen &amp; Häufigste Themen nach Protokollfrequenz</span>
+    <div class="card">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8pt;">
+        <div>
+          <div class="ct" style="margin-bottom:4pt">Diese Antworten kosten Punkte wenn falsch</div>
+          <ul class="c">
+            <li><mark><b>Einseitige NNH-Verschattung → immer Biopsie!</b></mark></li>
+            <li><b>Mediane Halszyste:</b> Zungenbein mitresezieren (Sistrunk-OP)</li>
+            <li><b>Epiglottitis:</b> kein Spatel → Reflextod! Intubation in OP-Bereitschaft</li>
+            <li><b>EBV:</b> keine Aminopenicilline! (Amoxicillin → Exanthem &gt;90%)</li>
+            <li><b>Mastoiditis + Fazialisparese</b> → sofortige Mastoidektomie!</li>
+            <li><b>Paukenerguss Erwachsener einseitig</b> → Nasopharynx-CA ausschließen!</li>
+            <li><b>Heiserkeit &gt;3 Wochen</b> → HNO + Laryngoskopie obligat</li>
+            <li><b>Winkel 70°</b> = Sharma-Standard für Larynx (nicht 90°!)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ct" style="margin-bottom:4pt">Priorisierung nach Protokollfrequenz</div>
+          <ol class="c">
+            <li><b>Laryngoskopie-Arten + 70°-Optik</b> – jedes Protokoll</li>
+            <li><b>Mastoiditis + Komplikationen (Bezold-Abszess!)</b></li>
+            <li><b>Fazialisparese zentral vs. peripher (Stirn!)</b></li>
+            <li><b>Laterale vs. mediane Halszyste (Sistrunk)</b></li>
+            <li><b>Weber &amp; Rinne live vorführen</b></li>
+            <li><b>LK-Metastase → Panendoskopie</b></li>
+            <li><b>Einseitige NNH-Verschattung → Biopsie!</b></li>
+            <li><b>Cholesteatom Otoskopie-Bild erkennen</b></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /grid -->
+
+<div class="ftr">
+  <span>M3-Prüfungsskript · PD Dr. Sharma (HNO) · aus 4 Protokollen SS 2024</span>
+  <span>Alle Angaben nach bestem Wissen · keine Gewähr · Stand 2025</span>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>

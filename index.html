@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M3 Kurzskripte</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0f1117;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+.header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.3px;
+}
+.header p {
+    font-size: 13px;
+    color: #666;
+    margin-top: 6px;
+}
+
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s;
+    -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.97); opacity: 0.85; }
+
+.btn-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+.btn-text { flex: 1; }
+.btn-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    display: block;
+}
+.btn-sub {
+    font-size: 12px;
+    opacity: 0.7;
+    color: #fff;
+    display: block;
+    margin-top: 2px;
+}
+.btn-arrow {
+    font-size: 18px;
+    color: rgba(255,255,255,0.5);
+    flex-shrink: 0;
+}
+
+.rahn  { background: linear-gradient(135deg, #1e5e35 0%, #145a32 100%); }
+.drau  { background: linear-gradient(135deg, #1a4a72 0%, #1a3a5c 100%); }
+.rosen { background: linear-gradient(135deg, #a04010 0%, #7d3010 100%); }
+.sharm { background: linear-gradient(135deg, #5a2070 0%, #4a1860 100%); }
+
+.divider {
+    width: 100%;
+    max-width: 420px;
+    height: 1px;
+    background: #222;
+    margin: 8px 0;
+}
+
+.btn-secondary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    background: #1a1d27;
+    border: 1px solid #2e3352;
+    transition: transform 0.1s, opacity 0.15s;
+    -webkit-tap-highlight-color: transparent;
+}
+.btn-secondary:active { transform: scale(0.97); }
+.btn-secondary .btn-name { color: #c0c8e8; font-size: 15px; }
+.btn-secondary .btn-sub { color: #666; }
+
+.footer {
+    margin-top: 32px;
+    font-size: 11px;
+    color: #333;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>M3 Kurzskripte</h1>
+    <p>Staatsexamen · Prüfungsvorbereitung</p>
+</div>
+
+<div class="grid">
+
+    <a class="btn rahn" href="M3_Kurz_Skript_Rahmanian_A4.html">
+        <span class="btn-icon">🔬</span>
+        <span class="btn-text">
+            <span class="btn-name">Prof. Rahmanian</span>
+            <span class="btn-sub">Chirurgie · Kardiovaskulär · Viszeralchirurgie</span>
+        </span>
+        <span class="btn-arrow">›</span>
+    </a>
+
+    <a class="btn drau" href="M3_Kurz_Skript_Draube_A4.html">
+        <span class="btn-icon">🫀</span>
+        <span class="btn-text">
+            <span class="btn-name">Dr. Draube</span>
+            <span class="btn-sub">Innere Medizin · Kardiologie · Gastroenterologie</span>
+        </span>
+        <span class="btn-arrow">›</span>
+    </a>
+
+    <a class="btn rosen" href="M3_Kurz_Skript_Rosenbrock_A4.html">
+        <span class="btn-icon">⚛️</span>
+        <span class="btn-text">
+            <span class="btn-name">Dr. Rosenbrock</span>
+            <span class="btn-sub">Strahlentherapie · Onkologie · Wahlfach</span>
+        </span>
+        <span class="btn-arrow">›</span>
+    </a>
+
+    <a class="btn sharm" href="M3_Kurz_Skript_Sharma_A4.html">
+        <span class="btn-icon">👂</span>
+        <span class="btn-text">
+            <span class="btn-name">PD Dr. Sharma</span>
+            <span class="btn-sub">HNO · Onkologie · Diagnostik</span>
+        </span>
+        <span class="btn-arrow">›</span>
+    </a>
+
+    <div class="divider"></div>
+
+    <a class="btn-secondary" href="M3_Untersuchung_Guide_A4.html">
+        <span class="btn-icon" style="font-size:22px">🩺</span>
+        <span class="btn-text">
+            <span class="btn-name">Körperliche Untersuchung</span>
+            <span class="btn-sub">Kompletter Ablauf · Alle Prüfer</span>
+        </span>
+        <span class="btn-arrow" style="color:#444">›</span>
+    </a>
+
+</div>
+
+<div class="footer">
+    M3 Staatsexamen · Köln · Juni 2026
+</div>
+
+</body>
+</html>

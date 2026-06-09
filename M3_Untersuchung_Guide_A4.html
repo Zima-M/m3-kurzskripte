@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Körperliche Untersuchung – A4</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8pt; line-height: 1.42; color: #1a1a1a; background: #ddd; }
+
+.page { width: 210mm; margin: 8mm auto; padding: 11mm 12mm 12mm; background: white; box-shadow: 0 2px 14px rgba(0,0,0,0.2); }
+
+/* Header */
+.hdr { border-bottom: 2.5pt solid #1a1a1a; padding-bottom: 5pt; margin-bottom: 8pt; display: flex; justify-content: space-between; align-items: flex-end; }
+.hdr h1 { font-size: 12pt; font-weight: 800; color: #1a1a1a; }
+.hdr h1 em { font-style: normal; font-size: 6.5pt; font-weight: 700; background: #1a1a1a; color: white; padding: 1.5pt 5pt; border-radius: 2pt; margin-left: 5pt; vertical-align: middle; }
+.hdr .sub { font-size: 6.5pt; color: #666; text-align: right; line-height: 1.55; }
+
+/* Legend */
+.legend { display: flex; gap: 6pt; margin-bottom: 7pt; flex-wrap: wrap; align-items: center; }
+.legend span { font-size: 6pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5pt; }
+.leg { padding: 1.5pt 5pt; border-radius: 2pt; }
+.leg-rahn  { background: #e8e8e8; border-left: 2.5pt solid #111; }
+.leg-drau  { background: #efefef; border-left: 2.5pt solid #444; }
+.leg-rosen { background: #e8e8e8; border-left: 2.5pt solid #666; }
+.leg-sharm { background: #efefef; border-left: 2.5pt solid #999; }
+.leg-all   { background: #1a1a1a; color: white; }
+
+/* Phase header */
+.phase {
+  display: flex; align-items: center; gap: 6pt;
+  background: #1a1a1a; color: white;
+  padding: 3pt 7pt; border-radius: 3pt;
+  margin: 7pt 0 4pt;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.phase-num {
+  font-size: 7.5pt; font-weight: 800;
+  background: white; color: #1a1a1a;
+  width: 13pt; height: 13pt; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.phase-title { font-size: 8pt; font-weight: 700; }
+.phase-sub { font-size: 6.5pt; opacity: 0.7; margin-left: auto; }
+
+/* Subsection label */
+.sub-lbl {
+  font-size: 6pt; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.8pt; color: #666; border-bottom: 0.5pt solid #ccc;
+  padding-bottom: 1.5pt; margin: 4pt 0 2.5pt;
+}
+
+/* Step row */
+.step {
+  display: flex; align-items: flex-start; gap: 6pt;
+  padding: 3.5pt 5pt 3.5pt 4pt;
+  border-left: 2pt solid #ccc;
+  margin-bottom: 3pt;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.step:hover { border-left-color: #666; }
+
+.sn {
+  font-size: 6.5pt; font-weight: 800;
+  background: #e8e8e8; border: 0.5pt solid #bbb;
+  color: #1a1a1a; min-width: 13pt; height: 13pt;
+  border-radius: 50%; display: inline-flex;
+  align-items: center; justify-content: center;
+  flex-shrink: 0; text-align: center;
+}
+
+.step-body { flex: 1; }
+.step-title { font-size: 7.8pt; font-weight: 700; color: #1a1a1a; margin-bottom: 1.5pt; }
+.step-detail { font-size: 7.5pt; color: #333; line-height: 1.45; }
+.step-detail b { font-weight: 700; color: #1a1a1a; }
+
+/* Tags */
+.tags { display: flex; gap: 3pt; flex-wrap: wrap; margin-top: 2.5pt; }
+.tag { font-size: 5.5pt; font-weight: 700; padding: 1pt 4pt; border-radius: 2pt; text-transform: uppercase; letter-spacing: 0.3pt; }
+.tag-rahn  { background: #e0e0e0; border-left: 2pt solid #111; }
+.tag-drau  { background: #e8e8e8; border-left: 2pt solid #444; }
+.tag-rosen { background: #ebebeb; border-left: 2pt solid #666; }
+.tag-sharm { background: #f0f0f0; border-left: 2pt solid #999; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 7pt; margin: 2pt 0 2pt; break-inside: avoid; }
+th { background: #e8e8e8; font-weight: 700; padding: 1.5pt 3pt; border: 0.5pt solid #bbb; text-align: left; }
+td { padding: 1.5pt 3pt; border: 0.5pt solid #ccc; vertical-align: top; line-height: 1.35; }
+tr:nth-child(even) td { background: #f8f8f8; }
+
+/* Cave / Tip */
+.cave { background: #f0f0f0; border-left: 2pt solid #333; padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0; font-size: 7pt; line-height: 1.4; margin: 3pt 0; break-inside: avoid; }
+.tip  { background: #f5f5f5; border-left: 2pt solid #888; padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0; font-size: 7pt; line-height: 1.4; margin: 3pt 0; break-inside: avoid; }
+
+/* Footer */
+.ftr { margin-top: 8pt; border-top: 0.5pt solid #ccc; padding-top: 3pt; font-size: 6pt; color: #aaa; display: flex; justify-content: space-between; }
+
+/* Print button */
+.btn { position: fixed; top: 14px; right: 18px; background: #222; color: white; border: none; padding: 9px 20px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 999; }
+.btn:hover { background: #444; }
+
+@media print {
+  @page { size: A4 portrait; margin: 10mm 11mm 11mm 11mm; }
+  body { background: white; }
+  .page { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .btn { display: none !important; }
+}
+</style>
+</head>
+<body>
+<button class="btn" onclick="window.print()">🖨 Drucken / Als PDF</button>
+<div class="page">
+
+<div class="hdr">
+  <div>
+    <h1>Körperliche Untersuchung — Kompletter Ablauf <em>M3</em></h1>
+    <div style="font-size:6.5pt;color:#666;margin-top:2pt">Von Vorstellung bis Zusammenfassung · Alle 4 Prüfer · Schwarzweiß-Druck</div>
+  </div>
+  <div class="sub">
+    Rahmanian · Draube · Rosenbrock · Sharma<br>
+    Immer laut kommentieren · Schema: Befund → Diagnose → Procedere
+  </div>
+</div>
+
+<div class="legend">
+  <span>Prüfer:</span>
+  <span class="leg leg-rahn">Rahmanian</span>
+  <span class="leg leg-drau">Draube</span>
+  <span class="leg leg-rosen">Rosenbrock</span>
+  <span class="leg leg-sharm">Sharma</span>
+  <span class="leg leg-all">Alle</span>
+</div>
+
+<!-- ══ PHASE 1 ══ -->
+<div class="phase">
+  <span class="phase-num">1</span>
+  <span class="phase-title">Vorstellung &amp; Erstkontakt</span>
+  <span class="phase-sub">Immer zuerst — unabhängig vom Prüfer</span>
+</div>
+
+<div class="step">
+  <span class="sn">①</span>
+  <div class="step-body">
+    <div class="step-title">Begrüßung &amp; Vorstellung</div>
+    <div class="step-detail">„Guten Tag, mein Name ist Dr. Muminov — ich bin heute für Sie zuständig." Händeschütteln, Augenkontakt, Patient bequem machen.</div>
+    <div class="tags"><span class="tag tag-rahn">Rahmanian</span><span class="tag tag-drau">Draube</span><span class="tag tag-rosen">Rosenbrock</span><span class="tag tag-sharm">Sharma</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">②</span>
+  <div class="step-body">
+    <div class="step-title">Allgemeinzustand (Blick)</div>
+    <div class="step-detail">Vor dem Anfassen: Wach / somnolent? Hautkolorit (ikterisch / zyanotisch / blass)? Atemnot? Hilfsmuskeln? Adipös / kachektisch?</div>
+    <div class="tags"><span class="tag tag-rahn">Rahmanian</span><span class="tag tag-drau">Draube</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">③</span>
+  <div class="step-body">
+    <div class="step-title">Vitalparameter</div>
+    <div class="step-detail"><b>RR</b> beidseits (Seitenvergleich!) · <b>HF</b> · <b>SpO₂</b> · <b>Temperatur</b> · <b>AF</b>. Bei pAVK-Verdacht: Knöchel-Arm-Index erwähnen.</div>
+    <div class="tags"><span class="tag tag-rahn">Rahmanian</span><span class="tag tag-drau">Draube</span></div>
+  </div>
+</div>
+
+<!-- ══ PHASE 2 ══ -->
+<div class="phase">
+  <span class="phase-num">2</span>
+  <span class="phase-title">Kopf &amp; Hals</span>
+  <span class="phase-sub">Augen → Gesicht → HNO → Lymphknoten → Hals</span>
+</div>
+
+<div class="sub-lbl">Augen &amp; Neurologie</div>
+
+<div class="step">
+  <span class="sn">④</span>
+  <div class="step-body">
+    <div class="step-title">Pupillen (CN III) &amp; Okulomotorik (CN III/IV/VI)</div>
+    <div class="step-detail"><b>Lichtreaktion</b> direkt + konsensual. Anisokorie? Mydriasis = CN III-Parese / Sympathikus. Miosis = Horner-Syndrom (+ Ptosis + Enophthalmus).<br>
+    <b>Okulomotorik:</b> Finger H-Form. Doppelbilder? CN VI: kein Absehen lateral. CN III: Ptosis + Auge unten-außen.</div>
+    <div class="tags"><span class="tag tag-rosen">Rosenbrock</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑤</span>
+  <div class="step-body">
+    <div class="step-title">Gesichtsfeldprüfung (CN II)</div>
+    <div class="step-detail">Konfrontationsmethode: je ein Auge abdecken, Finger im Außenfeld. Hemianopsie? Quadrantenanopsie? <b>Bitemporale Hemianopsie → Chiasma → Hypophysentumor.</b></div>
+    <div class="tags"><span class="tag tag-rosen">Rosenbrock</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑥</span>
+  <div class="step-body">
+    <div class="step-title">N. facialis (CN VII) — peripher vs. zentral</div>
+    <div class="step-detail">Stirn runzeln · Augen zukneifen · Zähne zeigen · Wangen aufblasen.<br>
+    <b>Peripher:</b> komplette Hälfte betroffen (Stirn + Mund) = Bell / Zoster oticus.<br>
+    <b>Zentral:</b> Stirn ausgespart (bilateral innerviert), nur Mund = Schlaganfall!</div>
+    <div class="tags"><span class="tag tag-rosen">Rosenbrock</span><span class="tag tag-sharm">Sharma</span></div>
+  </div>
+</div>
+
+<div class="sub-lbl">HNO-Untersuchung (Sharma Tag 1 — Instrumente mitgebracht)</div>
+
+<div class="step">
+  <span class="sn">⑦</span>
+  <div class="step-body">
+    <div class="step-title">Otoskopie</div>
+    <div class="step-detail">Ohrmuschel nach <b>hinten-oben</b> ziehen (Erwachsener). Otoskop mit kleinem Finger abstützen. TF beurteilen: Lichtreflex vorhanden? Gerötet / vorgewölbt / perforiert? <b>Bernsteinfarbig = Paukenerguss.</b></div>
+    <div class="tags"><span class="tag tag-sharm">Sharma</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑧</span>
+  <div class="step-body">
+    <div class="step-title">Rhinoskopie (vordere)</div>
+    <div class="step-detail">Nasenspekulum einführen — <b>nicht ans Septum!</b> (Reflextachykardie). Schleimhaut · Septumdeviation · Polypen · Blutungsquelle (<b>Locus Kiesselbachi</b> anterior).</div>
+    <div class="tags"><span class="tag tag-sharm">Sharma</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑨</span>
+  <div class="step-body">
+    <div class="step-title">Mund &amp; Oropharynx — Inspektion</div>
+    <div class="step-detail">Spatel + Licht. Lippen → Zähne → Mundboden → Wangen → Gaumen → Uvula → Tonsillen. <b>Brodsky I–IV°.</b> Uvula-Deviation zur Gegenseite = PTA. 70°-Optik transoral → Larynx (Sharma-Standard!).</div>
+    <div class="tags"><span class="tag tag-sharm">Sharma</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑩</span>
+  <div class="step-body">
+    <div class="step-title">Weber &amp; Rinne (512-Hz-Stimmgabel)</div>
+    <div class="step-detail">
+    <table>
+      <tr><th>Test</th><th>Befund</th><th>Bedeutung</th></tr>
+      <tr><td><b>Weber</b></td><td>Lateralisation zur <b>kranken</b> Seite</td><td>Schallleitungs-SH</td></tr>
+      <tr><td><b>Weber</b></td><td>Lateralisation zur <b>gesunden</b> Seite</td><td>SENSH (z.B. Hörsturz)</td></tr>
+      <tr><td><b>Rinne +</b></td><td>LL &gt; KL</td><td>Normal oder SENSH</td></tr>
+      <tr><td><b>Rinne −</b></td><td>KL &gt; LL</td><td>Schallleitungs-SH</td></tr>
+    </table>
+    </div>
+    <div class="tags"><span class="tag tag-sharm">Sharma</span><span class="tag tag-rosen">Rosenbrock</span></div>
+  </div>
+</div>
+
+<div class="sub-lbl">Hals</div>
+
+<div class="step">
+  <span class="sn">⑪</span>
+  <div class="step-body">
+    <div class="step-title">Lymphknoten Kopf &amp; Hals (bimanuell)</div>
+    <div class="step-detail">submental → submandibulär → juguläre Level II–III → hinteres Dreieck → präaurikulär → retroaurikulär → <b>supraklavikulär (Virchow-LK links = Fernmetastase!).</b> Größe · Konsistenz · Verschieblichkeit · Druckschmerz.</div>
+    <div class="tags"><span class="tag tag-sharm">Sharma</span><span class="tag tag-rosen">Rosenbrock</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑫</span>
+  <div class="step-body">
+    <div class="step-title">Karotis-Auskultation &amp; Schilddrüse</div>
+    <div class="step-detail"><b>Karotis:</b> Strömungsgeräusch = Stenose → Duplex. Cave: Fortgeleitet von Aortenklappe?<br>
+    <b>SD:</b> Von hinten palpieren, schlucken lassen → SD bewegt sich mit. Struma? Knoten? Druckschmerz?</div>
+    <div class="tags"><span class="tag tag-drau">Draube</span><span class="tag tag-rahn">Rahmanian</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑬</span>
+  <div class="step-body">
+    <div class="step-title">Meningismus</div>
+    <div class="step-detail"><b>Brudzinski:</b> Passives Kopfbeugen → reflektorische Kniebeugung = positiv.<br>
+    <b>Kernig:</b> Hüfte 90° + Knie strecken → Widerstand / Schmerz = positiv. Positiv bei Meningitis / SAB.</div>
+    <div class="tags"><span class="tag tag-drau">Draube</span></div>
+  </div>
+</div>
+
+<!-- ══ PHASE 3 ══ -->
+<div class="phase">
+  <span class="phase-num">3</span>
+  <span class="phase-title">Thorax</span>
+  <span class="phase-sub">Herz → Lunge → Periphere Zeichen</span>
+</div>
+
+<div class="step">
+  <span class="sn">⑭</span>
+  <div class="step-body">
+    <div class="step-title">Herzauskultation — 4 klassische Punkte</div>
+    <div class="step-detail"><b>Aorta:</b> 2. ICR re. parasternal (AS → syst., Fortl. Karotiden) · <b>Pulmo:</b> 2. ICR li. parasternal · <b>Trikuspidal:</b> 4./5. ICR li. parasternal · <b>Mitral (Erb):</b> 5. ICR MCL li. (MI → holosyst., Fortl. Axilla). Seitenvergleich!</div>
+    <div class="tags"><span class="tag tag-rahn">Rahmanian</span><span class="tag tag-drau">Draube</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑮</span>
+  <div class="step-body">
+    <div class="step-title">Lungenuntersuchung — IPPA</div>
+    <div class="step-detail"><b>Stimmfremitus:</b> „99" sagen, Handflächen Thorax bds. → Abschwächung = Erguss/Pneumo · Verstärkung = Konsolidierung.<br>
+    <b>Perkussion:</b> Gedämpft = Erguss/Pneumonie · Hypersonor = Pneumo/Emphysem.<br>
+    <b>Auskultation:</b> Vesikulär / Bronchialatmen? RG fein/grob? Giemen / Brummen?<br>
+    <b>Inspektion:</b> Trommelschlegelfinger · Uhrglasnägel · Hilfsmuskeln.</div>
+    <div class="tags"><span class="tag tag-drau">Draube</span><span class="tag tag-rahn">Rahmanian</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑯</span>
+  <div class="step-body">
+    <div class="step-title">Zyanose &amp; Periphere Zeichen</div>
+    <div class="step-detail"><b>Zentral:</b> Zunge + Lippen blau → SpO₂ ↓ → Hypoxämie.<br>
+    <b>Peripher:</b> Akren blau, Zunge rosig → Vasokonstriktion / Herzinsuffizienz.<br>
+    <b>Ödeme:</b> prätibial · sakral (Bettlägerige!). Einflussstauung → gestaute Halsvenen.</div>
+    <div class="tags"><span class="tag tag-drau">Draube</span></div>
+  </div>
+</div>
+
+<!-- ══ PHASE 4 ══ -->
+<div class="phase">
+  <span class="phase-num">4</span>
+  <span class="phase-title">Abdomen</span>
+  <span class="phase-sub">Inspektion → Auskultation → Perkussion → Palpation</span>
+</div>
+
+<div class="step">
+  <span class="sn">⑰</span>
+  <div class="step-body">
+    <div class="step-title">Inspektion &amp; Auskultation (vor Palpation!)</div>
+    <div class="step-detail"><b>Inspektion:</b> Narben · Kaput medusae (portale Hypertension!) · Distension · Spider naevi · sichtbare Peristaltik.<br>
+    <b>Auskultation alle 4 Quadranten:</b> normal · hochgestellt/klingend = mech. Ileus · Totenstille = paralyt. Ileus · Gefäßgeräusche.</div>
+    <div class="tags"><span class="tag tag-rahn">Rahmanian</span><span class="tag tag-drau">Draube</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑱</span>
+  <div class="step-body">
+    <div class="step-title">Perkussion — Leber, Milz, Aszites</div>
+    <div class="step-detail"><b>Leber:</b> Obere Grenze ~5. ICR MCL · Untere Grenze (Tympanie → Dämpfung). Normal: 8–12 cm.<br>
+    <b>Milz (Traube-Raum):</b> links tympanitisch. Verdrängt = Splenomegalie.<br>
+    <b>Aszites:</b> Flankendämpfung + Wechsel bei Umlagerung = positiv (ab ~500 ml).</div>
+    <div class="tags"><span class="tag tag-drau">Draube</span><span class="tag tag-rahn">Rahmanian</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">⑲</span>
+  <div class="step-body">
+    <div class="step-title">Palpation — oberflächlich dann tief (warme Hände, schmerzferne Region zuerst)</div>
+    <div class="step-detail"><b>Abwehrspannung / Rigidität:</b> Brettharter Bauch = Peritonitis → Notfall.<br>
+    <b>Murphy:</b> tief unter re. Rippenbogen, tief einatmen → Schmerzinhibition = Cholezystitis.<br>
+    <b>McBurney / Lanz / Blumberg (Loslassschmerz) / Rovsing:</b> Appendizitis-Zeichen.<br>
+    <b>Courvoisier:</b> schmerzlose tastbare GB = Pankreaskopf-CA.</div>
+    <div class="tags"><span class="tag tag-rahn">Rahmanian</span><span class="tag tag-drau">Draube</span></div>
+  </div>
+</div>
+
+<!-- ══ PHASE 5 ══ -->
+<div class="phase">
+  <span class="phase-num">5</span>
+  <span class="phase-title">Extremitäten &amp; Gefäße</span>
+  <span class="phase-sub">Pulse → TVT → Knie → Nervendehnungszeichen</span>
+</div>
+
+<div class="step">
+  <span class="sn">⑳</span>
+  <div class="step-body">
+    <div class="step-title">Pulsstatus — 6 Punkte beidseits</div>
+    <div class="step-detail">A. radialis → A. brachialis → A. carotis → A. femoralis → A. poplitea → A. dorsalis pedis + A. tibialis posterior. <b>Seitenvergleich!</b><br>
+    <b>Allen-Test:</b> Radialis + Ulnaris abdrücken → Faust → Ulnaris loslassen → Rötung &lt;7 Sek. = positiv ✓ → Radialis entnehmbar.</div>
+    <div class="tags"><span class="tag tag-rahn">Rahmanian</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">㉑</span>
+  <div class="step-body">
+    <div class="step-title">TVT-Zeichen am Bein</div>
+    <div class="step-detail"><b>Homans:</b> Dorsalflexion → Wadenschmerz. <b>Meyer:</b> Druckschmerz med. Wade. <b>Payr:</b> Druckschmerz Fußsohle/Ferse. Überwärmung + Ödem + Rötung der Extremität.</div>
+    <div class="tags"><span class="tag tag-drau">Draube</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">㉒</span>
+  <div class="step-body">
+    <div class="step-title">Knieuntersuchung</div>
+    <div class="step-detail"><b>VKB:</b> Schublade anterior (90° Flex) + Lachman (20° Flex). <b>HKB:</b> Schublade posterior.<br>
+    <b>Menisken:</b> Steinmann I (Rotation → Schmerz) + McMurray (Extension aus Flexion). <b>Kollateralbänder:</b> Valgus/Varusstress.</div>
+    <div class="tags"><span class="tag tag-rahn">Rahmanian</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">㉓</span>
+  <div class="step-body">
+    <div class="step-title">Nervendehnungszeichen</div>
+    <div class="step-detail"><b>Lasègue:</b> Bein gestreckt heben → Schmerz &lt;70° = radikuläre Reizung L4/L5/S1. <b>Bragard:</b> zusätzlich Dorsalflexion → verstärkt Schmerz.<br>
+    <b>Femoralis-Dehnung:</b> Bauchlage, Knie beugen → Schmerz vorne = L3/L4.</div>
+    <div class="tags"><span class="tag tag-drau">Draube</span><span class="tag tag-rosen">Rosenbrock</span></div>
+  </div>
+</div>
+
+<!-- ══ PHASE 6 ══ -->
+<div class="phase">
+  <span class="phase-num">6</span>
+  <span class="phase-title">Neurologie</span>
+  <span class="phase-sub">Reflexe → Babinski → Koordination → Hirndruck</span>
+</div>
+
+<div class="step">
+  <span class="sn">㉔</span>
+  <div class="step-body">
+    <div class="step-title">Eigenreflexe (Reflexhammer)</div>
+    <div class="step-detail"><b>BSR</b> (C5/6) · <b>TSR</b> (C7/8) · <b>PSR</b> (L3/4) · <b>ASR</b> (S1). Seitenvergleich!<br>
+    Abgeschwächt = periphere Läsion / Wurzel. Gesteigert + Klonus = zentrale Läsion (Pyramidenbahn).</div>
+    <div class="tags"><span class="tag tag-rosen">Rosenbrock</span><span class="tag tag-drau">Draube</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">㉕</span>
+  <div class="step-body">
+    <div class="step-title">Babinski-Reflex</div>
+    <div class="step-detail">Stumpf lateral Fußsohle entlang. Physiologisch: Plantarflexion. <b>Pathologisch (Babinski +): Dorsalextension Großzehe + Spreizung = Pyramidenbahnläsion.</b></div>
+    <div class="tags"><span class="tag tag-rosen">Rosenbrock</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">㉖</span>
+  <div class="step-body">
+    <div class="step-title">Koordination &amp; Gang</div>
+    <div class="step-detail"><b>FNV:</b> Dysmetrie = zerebellär. <b>Knie-Hacke-Versuch. Romberg:</b> Augen zu, Füße zusammen → Schwanken = sensible Ataxie (Tiefensensibilität). <b>Seiltänzergang.</b></div>
+    <div class="tags"><span class="tag tag-rosen">Rosenbrock</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">㉗</span>
+  <div class="step-body">
+    <div class="step-title">Hirndruckzeichen</div>
+    <div class="step-detail"><b>Cushing-Trias:</b> Hypertonie + Bradykardie + unregelmäßige Atmung = drohende Einklemmung → <b>Notfall!</b> Papillenödem (Funduskopie). GCS dokumentieren.</div>
+    <div class="tags"><span class="tag tag-rosen">Rosenbrock</span></div>
+  </div>
+</div>
+
+<!-- ══ PHASE 7 ══ -->
+<div class="phase">
+  <span class="phase-num">7</span>
+  <span class="phase-title">Abschluss &amp; Zusammenfassung</span>
+  <span class="phase-sub">Patient versorgen → strukturiert zusammenfassen</span>
+</div>
+
+<div class="step">
+  <span class="sn">㉘</span>
+  <div class="step-body">
+    <div class="step-title">Patient versorgen</div>
+    <div class="step-detail">Zudecken, aufsetzen helfen, fragen ob alles in Ordnung. Bedanken.</div>
+    <div class="tags"><span class="tag tag-rahn">Rahmanian</span><span class="tag tag-drau">Draube</span><span class="tag tag-rosen">Rosenbrock</span><span class="tag tag-sharm">Sharma</span></div>
+  </div>
+</div>
+
+<div class="step">
+  <span class="sn">㉙</span>
+  <div class="step-body">
+    <div class="step-title">Strukturierte Zusammenfassung (laut)</div>
+    <div class="step-detail">„Zusammenfassend habe ich einen <b>[Alter/Geschlecht]</b> untersucht mit folgenden <b>pathologischen Befunden:</b> [...]. Meine <b>Verdachtsdiagnose</b> lautet [...]. Als nächstes empfehle ich <b>[Diagnostik/Therapie]</b>."<br>
+    Im Untersuchungsbefund nur <b>beschreiben</b>, nicht interpretieren. Rahmanian: zeigen dass Fall verstanden, nicht alle Details auflisten.</div>
+    <div class="tags"><span class="tag tag-rahn">Rahmanian</span><span class="tag tag-drau">Draube</span><span class="tag tag-sharm">Sharma</span></div>
+  </div>
+</div>
+
+<div class="cave"><b>CAVE — Sharma Tag 1:</b> Frenzelbrille · 70°-Optik · Stimmgabel · Spatel · Otoskop mitgebracht — aktive Anwendung erwartet! Schritte ⑦–⑩ gut üben.</div>
+<div class="tip"><b>Tipp — alle Prüfer:</b> Immer alles laut kommentieren während der Untersuchung. „Ich palpiere jetzt den rechten Leberlappen und achte auf Konsistenz und Druckschmerz." Rahmanian bewertet strukturiertes Vorgehen und Patientenkontakt explizit.</div>
+
+<div class="ftr">
+  <span>M3 Staatsexamen · Körperliche Untersuchung · Kompletter Ablauf</span>
+  <span>Rahmanian · Draube · Rosenbrock · Sharma</span>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>

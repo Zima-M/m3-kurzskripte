@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahmanian – Prüfungsskript A4</title>
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --g:   #1a6b3a;
+  --gm:  #239651;
+  --gl:  #eafaf1;
+  --gb:  #a9dfbf;
+  --ink: #1c2833;
+  --mid: #4a5568;
+  --rule:#c8e6d4;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 8pt; line-height: 1.42;
+  color: var(--ink); background: #e8e8e8;
+}
+.page {
+  width: 210mm; margin: 8mm auto;
+  padding: 11mm 12mm 12mm;
+  background: white; box-shadow: 0 2px 14px rgba(0,0,0,0.18);
+}
+
+.hdr {
+  border-bottom: 2.5pt solid var(--g);
+  padding-bottom: 5pt; margin-bottom: 8pt;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.hdr h1 { font-size: 12.5pt; font-weight: 800; color: var(--g); line-height: 1.2; }
+.hdr h1 em {
+  font-style: normal; font-size: 7pt; font-weight: 700;
+  background: var(--g); color: white;
+  padding: 1.5pt 6pt; border-radius: 3pt; margin-left: 5pt; vertical-align: middle;
+}
+.hdr .sub { font-size: 6.8pt; color: var(--mid); text-align: right; line-height: 1.55; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6pt;
+}
+
+.block {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.block-wide {
+  grid-column: 1 / -1;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.lbl {
+  display: block; font-size: 6.3pt; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1pt;
+  color: white; background: var(--g);
+  padding: 2.5pt 6pt; border-radius: 3pt 3pt 0 0;
+}
+
+.card {
+  border: 0.5pt solid var(--gb); border-left: 2.5pt solid var(--g);
+  border-radius: 0 3pt 3pt 3pt;
+  padding: 5pt 6pt 4pt 5pt; background: white;
+}
+
+.ct {
+  font-size: 8.2pt; font-weight: 700; color: var(--g);
+  border-bottom: 0.5pt solid var(--rule);
+  padding-bottom: 2pt; margin-bottom: 3pt; line-height: 1.3;
+}
+.ct .hot {
+  font-size: 6pt; font-weight: 700;
+  background: var(--gl); color: var(--g);
+  padding: 1pt 4pt; border-radius: 2pt; margin-left: 4pt; vertical-align: middle;
+}
+
+.q {
+  font-size: 7.6pt; font-style: italic; color: var(--mid);
+  border-left: 1.8pt solid var(--gm); padding-left: 4pt;
+  margin: 2.5pt 0 1.5pt; line-height: 1.35;
+}
+.a { font-size: 7.8pt; line-height: 1.48; padding-left: 1pt; margin-bottom: 2.5pt; }
+.a b { font-weight: 700; }
+.a br { display: block; margin-top: 1.2pt; }
+
+table {
+  width: 100%; border-collapse: collapse; font-size: 7.2pt; margin: 2.5pt 0;
+  page-break-inside: avoid; break-inside: avoid;
+}
+th { background: var(--gl); font-weight: 700; padding: 2pt 3.5pt; border: 0.5pt solid var(--gb); text-align: left; }
+td { padding: 1.8pt 3.5pt; border: 0.5pt solid #d5ead9; vertical-align: top; line-height: 1.36; }
+tr:nth-child(even) td { background: #f7fdf9; }
+
+ul.c, ol.c { padding-left: 10pt; margin: 2pt 0 2.5pt; }
+ul.c li, ol.c li { font-size: 7.8pt; line-height: 1.4; margin-bottom: 1.5pt; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 2pt; margin: 2pt 0; }
+.pill { font-size: 6.6pt; padding: 1pt 5pt; border-radius: 8pt; background: var(--gl); border: 0.5pt solid var(--gb); white-space: nowrap; }
+
+.tip {
+  background: #fffbea; border-left: 2pt solid #c9a800;
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #4a3800;
+}
+.warn {
+  background: #fef5ec; border-left: 2pt solid #e67e22;
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #6e3200;
+}
+.danger {
+  background: #fef2f0; border-left: 2pt solid #c0392b;
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #7b1f1f;
+}
+
+mark   { background: #d5f5e3; padding: 0 1.5pt; border-radius: 1pt; }
+mark.r { background: #fadbd8; }
+
+.ftr {
+  margin-top: 9pt; border-top: 0.5pt solid var(--rule);
+  padding-top: 3.5pt; font-size: 6.2pt; color: #aaa;
+  display: flex; justify-content: space-between;
+}
+.btn {
+  position: fixed; top: 14px; right: 18px;
+  background: var(--g); color: white; border: none;
+  padding: 9px 20px; border-radius: 7px; font-size: 13px;
+  font-weight: 600; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22); z-index: 999;
+}
+.btn:hover { background: var(--gm); }
+
+@media print {
+  @page { size: A4 portrait; margin: 10mm 11mm 11mm 11mm; }
+  body  { background: white; }
+  .page { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .btn  { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<button class="btn" onclick="window.print()">🖨 Drucken / Als PDF</button>
+
+<div class="page">
+
+<div class="hdr">
+  <div>
+    <h1>Prof. Rahmanian – Prüfungsskript <em>Chirurgie</em></h1>
+    <div style="font-size:6.8pt;color:var(--mid);margin-top:2pt">
+      Direkte Antworten · aus 6+ Protokollen (WS 2023/24 – WS 2025/26) · M3
+    </div>
+  </div>
+  <div class="sub">
+    Sehr nett · gibt Hilfestellungen · fragt exakt nach Altprotokollen · Karteikarten dabei<br>
+    Tag 1: Arztbrief bis 13 Uhr · Tag 2: 15 min / Prüfer, 4 Runden
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- ══ Zeile 1 ══ -->
+  <div class="block">
+    <span class="lbl">Klappenvitien &amp; Herzauskultation</span>
+    <div class="card">
+      <div class="ct">Wo hört man was? <span class="hot">★ jedes Protokoll</span></div>
+      <table>
+        <tr><th>Vitium</th><th>Geräusch</th><th>PM / Lagerung</th><th>Fortleitung</th></tr>
+        <tr>
+          <td><b>Aortenstenose</b></td>
+          <td>Raues Crescendo-Decrescendo-<b>Systolikum</b></td>
+          <td>2. ICR re · aufrecht</td>
+          <td><mark>→ Karotiden</mark></td>
+        </tr>
+        <tr>
+          <td><b>Aorteninsuffizienz</b></td>
+          <td>Gießendes <b>Frühdiastolikum</b></td>
+          <td><b>Erb-Punkt</b> 3. ICR li · vorgebeugt, <b>Exspiration</b></td>
+          <td>–</td>
+        </tr>
+        <tr>
+          <td><b>Mitralinsuffizienz</b></td>
+          <td>Bandförmiges <b>Holosystolikum</b></td>
+          <td>5. ICR MCL li · Linksseitenlage</td>
+          <td><mark>→ Axilla</mark></td>
+        </tr>
+        <tr>
+          <td><b>Mitralklappenstenose</b></td>
+          <td>Rumpelndes <b>Diastolikum</b> + Öffnungston</td>
+          <td>Herzspitze · Glocke</td>
+          <td>–</td>
+        </tr>
+      </table>
+      <div class="q">Pulsqualität bei AI? Warum?</div>
+      <div class="a"><b>Pulsus celer et altus</b> (Wasserhammer) – Windkesseleffekt → breite RR-Amplitude.</div>
+      <div class="tip"><b>Merkhilfe:</b> <b>A</b>S → <b>A</b>rteria carotis &nbsp;|&nbsp; <b>M</b>I → A<b>x</b>illa</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Klappenersatz &amp; Endokarditis</span>
+    <div class="card">
+      <div class="ct">Mechanisch vs. biologisch + Duke-Kriterien</div>
+      <table>
+        <tr><th></th><th>Mechanisch (&lt;65 J)</th><th>Biologisch (&gt;65 J)</th></tr>
+        <tr><td><b>Antikoag.</b></td><td>Dauerhaft Marcumar · INR Ao 2–3, Mi 2,5–3,5</td><td>Nur initial</td></tr>
+        <tr><td><b>Haltbarkeit</b></td><td>&gt;20 Jahre</td><td>10–15 J → Re-OP</td></tr>
+      </table>
+      <div class="q">Duke-Kriterien – ab welcher Vegetationsgröße OP?</div>
+      <div class="a">OP-Indikation: Vegetation <b>&gt;2 cm</b> (oder &gt;1 cm + Embolie), Herzinsuffizienz, unkontrollierte Infektion.<br>
+      Diagnose: <b>2 Haupt-</b> ODER <b>1 Haupt + 3 Neben-</b> ODER <b>5 Nebenkriterien</b>.<br>
+      Hauptkriterien: ≥2 positive BK (S. aureus, Streptokokken) ODER Echo: Vegetation/Abszess/neue Klappeninsuffizienz.</div>
+      <div class="q">Trikuspidalklappe mechanisch – welche Sonden?</div>
+      <div class="a">Transvenöse Sonden nicht möglich → <b>epikardiale Sonden</b> (via Sternotomie aufgenäht).</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 2 ══ -->
+  <div class="block">
+    <span class="lbl">Bypass &amp; KHK</span>
+    <div class="card">
+      <div class="ct">Gefäße, Allen-Test, Impella <span class="hot">★ Protokoll</span></div>
+      <div class="a"><b>1. LIMA → RIVA</b> – Goldstandard, arteriell, Offenheitsrate &gt;90% nach 10 J<br>
+      <b>2. V. saphena magna</b> – venös, schnell, schlechtere Langzeitoffenheit<br>
+      <b>3. A. radialis</b> – arteriell → vorher <mark>Allen-Test obligat</mark></div>
+      <div class="q">Allen-Test – Ablauf?</div>
+      <div class="a">Faust schließen → A. radialis <b>und</b> ulnaris abdrücken → Faust öffnen (Hand blass) → A. ulnaris loslassen → Rötung <b>&lt;7–10s</b> = Allen positiv → A. radialis entnehmbar. <b>Beidseits vorführen!</b></div>
+      <div class="q">RR wenn Radialis + Femoralis beidseits fehlen?</div>
+      <div class="a"><b>A. brachialis</b> (Ellenbeuge, medial).</div>
+      <div class="q">NSTEMI – PTCA oder Bypass?</div>
+      <div class="a">PTCA: 1–2-Gefäß-KHK. <b>Bypass:</b> 3-Gefäß-KHK + DM, Hauptstammstenose, hoher SYNTAX-Score.</div>
+      <div class="q">Impella / Hemashield?</div>
+      <div class="a"><b>Impella:</b> Mikroaxialpumpe LV → entlastet LV, ↑ HZV. Kardiogener Schock, Hochrisiko-PCI.<br>
+      <b>Hemashield:</b> Dacron-Prothese für Aortenersatz/Bypass. Vorimpregniert.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Aorta</span>
+    <div class="card">
+      <div class="ct">Aortendissektion Stanford <span class="hot">★ jedes Protokoll</span></div>
+      <table>
+        <tr><th>Typ</th><th>Betroffen</th><th>Therapie</th></tr>
+        <tr><td><b>Stanford A</b></td><td>Ascendens (± desc.)</td><td><mark>Notfall-OP sofort!</mark> ~1%/h</td></tr>
+        <tr><td><b>Stanford B</b></td><td>Nur descendens</td><td>TEVAR oder konservativ</td></tr>
+        <tr><td><b>Non-A-Non-B</b></td><td>Bogen, asc. frei</td><td>Kein Stent (Kopfgefäß-Abgänge)</td></tr>
+      </table>
+      <div class="q">Komplikationen Dissektion?</div>
+      <div class="a">Aorteninsuffizienz · Perikardtamponade · Mesenterialischämie · Spinale Ischämie (Querschnitt).</div>
+      <div class="q">Frozen Elephant Trunk – was und warum „Frozen"?</div>
+      <div class="a">Bentall-OP (Ascendens + Klappe) + Stentgraft in die descendierende Aorta. <b>Frozen</b> = der <b>gestentete</b> (starre) Anteil → ermöglicht spätere TEVAR ohne Re-OP.</div>
+      <div class="q">Ab wann OP beim Aneurysma?</div>
+      <div class="a">Ascendens <b>&gt;5,5 cm</b> (Marfan: &gt;5,0 cm). Descendens <b>&gt;6 cm</b> oder Wachstum &gt;1 cm/Jahr.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 3 ══ -->
+  <div class="block">
+    <span class="lbl">Schrittmacher</span>
+    <div class="card">
+      <div class="ct">NBG-Code &amp; Indikationen <span class="hot">★ jedes Protokoll</span></div>
+      <table>
+        <tr><th>Stelle</th><th>Bedeutung</th></tr>
+        <tr><td><b>1 – Stimulation</b></td><td>A=Atrium · V=Ventrikel · D=Dual</td></tr>
+        <tr><td><b>2 – Sensing</b></td><td>A · V · D · O (keine Wahrnehmung)</td></tr>
+        <tr><td><b>3 – Betriebsart</b></td><td>I=Inhibition · T=Triggered · D=Dual</td></tr>
+        <tr><td><b>4 – R</b></td><td>Frequenzadaptation bei Belastung</td></tr>
+      </table>
+      <div class="pills">
+        <span class="pill"><b>DDD</b> – AV-Block (Standard)</span>
+        <span class="pill"><b>VVI</b> – VHF + Bradykardie</span>
+        <span class="pill"><b>AAI</b> – SSS ohne AV-Block</span>
+      </div>
+      <div class="q">Schrittmachersyndrom?</div>
+      <div class="a">Bei VVI: Vorhöfe kontrahieren asynchron → Kanonenwellen, RR↓, Schwindel. Therapie: Upgrade auf <b>DDD</b>.</div>
+      <div class="q">Rö-Thorax mit Schrittmacher?</div>
+      <div class="a">Aggregat subklavikulär. <b>Vorhofsonde</b> im rechten Herzohr. <b>Ventrikelsonde</b> RV-Apex. CRT: zusätzlich Sinus coronarius → LV-Seitenwand. ZVK-Spitze: kavoatrialer Übergang (Höhe Carina).</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Wundheilung &amp; VAC</span>
+    <div class="card">
+      <div class="ct">Wundheilungstypen &amp; VAC <span class="hot">★ Protokoll</span></div>
+      <table>
+        <tr><th>Typ</th><th>Charakteristik</th><th>Beispiel</th></tr>
+        <tr><td><b>Primär (p.p.)</b></td><td>Glatte Ränder, keimarme Wunde</td><td>OP-Schnitt</td></tr>
+        <tr><td><b>Sekundär (p.s.)</b></td><td>Klaffend, Infektion, von der Tiefe</td><td>Dekubitus</td></tr>
+        <tr><td><b>Tertiär</b></td><td>Offen → 4–5 d Kontrolle → Naht</td><td>Bisswunde</td></tr>
+      </table>
+      <div class="q">Klinische Zeichen Wundheilungsstörung?</div>
+      <div class="a"><b>Calor, Rubor, Tumor, Dolor, Functio laesa</b> + Sekretion, Nekrosebeläge.</div>
+      <div class="q">VAC – wie funktioniert es?</div>
+      <div class="a">Schaumstoff → luftdicht (Folie) → Unterdruck –80 bis –125 mmHg. Exsudat + Bakterien entfernen, Granulationsgewebe↑, <b>Wundkontraktion</b> → Ränder nähern sich an.</div>
+      <div class="q">Hauttransplantation bei großen Wunden?</div>
+      <div class="a"><b>Mesh-Graft</b> (Spalthaut, gestanzt). Entnahme meist Oberschenkel.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 4 ══ -->
+  <div class="block">
+    <span class="lbl">Pneumothorax &amp; Thorax</span>
+    <div class="card">
+      <div class="ct">Diagnostik &amp; Therapie <span class="hot">★ Protokoll</span></div>
+      <div class="q">Klinik + Rö-Thorax?</div>
+      <div class="a">Abgeschwächtes Atemgeräusch ipsilateral · <b>hypersonorer Klopfschall</b> · Stimmfremitus↓ · Dyspnoe. Rö: Pneulinie sichtbar, fehlende Lungenzeichnung lateral. Mediastinalshift → Spannungspneu!</div>
+      <div class="q">Bülau vs. Monaldi?</div>
+      <div class="a"><b>Spannungspneu → Notfall:</b> Nadeldekompression <b>2. ICR MCL</b>, dann Drainage.<br>
+      <b>Bülau (Standard):</b> <b>4.–5. ICR, vordere/mittlere Axillarlinie</b> (Safe Triangle). Sog –10 bis –20 cmH₂O.<br>
+      <b>VATS:</b> Rezidiv, Fistel &gt;3–5 d, COPD. Bullaresektion + Pleurodese.</div>
+      <div class="q">Chylothorax – Farbe, Test, Therapie?</div>
+      <div class="a"><b>Milchig-weiß.</b> Triglyceride &gt;110 mg/dl. MCT-Diät/TPN → Pleurodese → Ductus-thoracicus-Ligatur.</div>
+      <div class="q">Rö-Fassthorax bei COPD?</div>
+      <div class="a">Erweiterte ICR · abgeflachte Zwerchfellkuppen · erhöhter Retrosternalraum · Rippenfrakturen durch Corticosteroide.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Gefäße &amp; arterieller Verschluss</span>
+    <div class="card">
+      <div class="ct">6 P's &amp; Kompartmentsyndrom <span class="hot">★ jedes Protokoll</span></div>
+      <div class="q">6 P's?</div>
+      <div class="a"><b>P</b>ain · <b>P</b>allor · <b>P</b>ulselessness · <b>P</b>aresthesia · <b>P</b>aralysis · <b>P</b>oikilothermia</div>
+      <div class="q">Embolie vs. Thrombose?</div>
+      <div class="a"><mark><b>Ca. 50/50!</b></mark> Nicht 80/20 – häufiger Prüfungsfehler.</div>
+      <div class="q">Kompartmentsyndrom – Logen? Therapie?</div>
+      <div class="a"><b>4 Logen</b> Unterschenkel: vorderes · laterales · tiefes dorsales · oberflächliches dorsales.<br>
+      Therapie: <b>Dermatofasziotomie</b> (alle 4 spalten).</div>
+      <div class="q">Labor nach Reperfusion?</div>
+      <div class="a"><b>CK↑, K⁺↑, Myoglobin↑</b> → Crush-Syndrom → akutes Nierenversagen.</div>
+      <div class="q">Revaskularisation?</div>
+      <div class="a">Heparin i.v. sofort! Embolektomie (Fogarty, &lt;6h) oder endovaskuläre Thrombektomie. Bett <b>flach</b> lagern (Perfusionsdruck↑).</div>
+      <div class="q">Subclavian-Steal-Syndrom?</div>
+      <div class="a">Stenose A. subclavia proximal → retrograder Fluss A. vertebralis → vertebrobasiläre Minderperfusion. <b>Synkopen beim Arbeiten über Kopf.</b></div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 5 ══ -->
+  <div class="block">
+    <span class="lbl">Hernien &amp; Ileus</span>
+    <div class="card">
+      <div class="ct">Hernien – direkt vs. indirekt <span class="hot">★ Protokoll</span></div>
+      <table>
+        <tr><th></th><th>Indirekt (lat.)</th><th>Direkt (med.)</th><th>Femoral</th></tr>
+        <tr><td><b>Lage</b></td><td>Lat. A. epigastrica inf.</td><td>Hesselbach-Dreieck</td><td>Unter Leistenband</td></tr>
+        <tr><td><b>Ursache</b></td><td>Kongenital</td><td>Erworben</td><td>Erworben</td></tr>
+        <tr><td><b>Gefahr</b></td><td>–</td><td>–</td><td><mark>Höchstes Inkarzerationsrisiko!</mark></td></tr>
+      </table>
+      <div class="q">Netz vs. Naht?</div>
+      <div class="a"><b>Netz (Lichtenstein):</b> Rezidiv &lt;1% · ↑ Infektions- und Verwachsungsrisiko.<br>
+      <b>Naht (Shouldice):</b> kein Fremdmaterial · Rezidiv &gt;10% · nur kleine Hernien.</div>
+      <div class="q">Ileus – welcher dringender?</div>
+      <div class="a"><b>Mechanisch strangulierend</b> → Notfall-OP &lt;6h! Darmischämie → Peritonitis → Sepsis.<br>
+      Auskultation: Metallisch klingend = mechanisch. Totenstille = paralytisch.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Divertikulitis</span>
+    <div class="card">
+      <div class="ct">CDD-Klassifikation (DGVS S2k-Leitlinie 2022) <span class="hot">★ Rahmanian fragt CDD!</span></div>
+      <table>
+        <tr><th>Typ</th><th>Befund</th><th>Therapie</th></tr>
+        <tr><td><b>1a</b></td><td>Akute unkomplizierte Divertikulitis (ohne Phlegmone)</td><td><mark>Keine Antibiotika!</mark> Ambulant · Analgesie (Metamizol) · Nahrungsanpassung</td></tr>
+        <tr><td><b>1b</b></td><td>Unkompliziert mit Phlegmone</td><td>Stationär · Piperacillin/Tazobactam i.v. + Nahrungskarenz</td></tr>
+        <tr><td><b>2a</b></td><td>Mikroabszess (&lt;1 cm)</td><td>Antibiose i.v. (konservativ)</td></tr>
+        <tr><td><b>2b</b></td><td>Makroabszess (≥1 cm)</td><td>CT-gesteuerte Drainage + Antibiose i.v.</td></tr>
+        <tr><td><b>2c1</b></td><td>Freie Luft/Flüssigkeit, kein Peritonismus</td><td>OP: Sigmaresektion + Hartmann oder primäre Anastomose</td></tr>
+        <tr><td><b>2c2</b></td><td>Freie Perforation mit Peritonismus</td><td><b>Notfall-OP!</b> Hartmann-OP</td></tr>
+        <tr><td><b>3a</b></td><td>SUDD (sympt. unkomplizierte Divertikelkrankheit, chronisch)</td><td><mark>Rifaximin</mark> + Ballaststoffe + ggf. Mesalazin → Rezidivprophylaxe</td></tr>
+      </table>
+      <div class="warn"><b>Diagnostik:</b> Sono (1. Wahl) · CT mit KM (Goldstandard bei Komplikationen) · <b>Keine Koloskopie in der Akutphase!</b> Erst nach 4–6 Wochen → Tumorausschluss obligat!</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 6 ══ -->
+  <div class="block">
+    <span class="lbl">Knieuntersuchung</span>
+    <div class="card">
+      <div class="ct">Kreuzbänder, Menisken, Seitenbänder</div>
+      <ul class="c">
+        <li><b>Vord. Schubladentest:</b> 90° Knie, Tibia nach vorne → VKB</li>
+        <li><b>Hint. Schubladentest:</b> Tibia nach hinten → HKB</li>
+        <li><b>Lachman:</b> 20–30° Flexion → empfindlicher für VKB</li>
+        <li><b>Steinmann I:</b> 90° gebeugt · Innenrotation → Außenmeniskus · Außenrotation → Innenmeniskus</li>
+        <li><b>Steinmann II:</b> Druckschmerz wandert bei Flexion nach dorsal (Meniskus bewegt sich mit)</li>
+        <li><b>McMurray:</b> Max. Beugung + Rotation + Extension → Klicken = Meniskusläsion</li>
+        <li><b>Valgus-Stress</b> (Innenband MCL) · <b>Varus-Stress</b> (Außenband LCL) bei 30° Flexion</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Appendizitis-Zeichen</span>
+    <div class="card">
+      <div class="ct">Klinische Zeichen</div>
+      <table>
+        <tr><th>Zeichen</th><th>Technik &amp; Bedeutung</th></tr>
+        <tr><td><b>McBurney</b></td><td>Druckschmerz mittleres Drittel SIAS–Nabel</td></tr>
+        <tr><td><b>Lanz</b></td><td>Druckschmerz rechtes Drittel SIAS–SIAS</td></tr>
+        <tr><td><b>Blumberg</b></td><td>Eindrücken → plötzlich loslassen → kontralateraler Loslassschmerz = Peritonismus!</td></tr>
+        <tr><td><b>Rovsing</b></td><td>Kompression li → Schmerz rechts (Gasdruck)</td></tr>
+        <tr><td><b>Psoas-Zeichen</b></td><td>Hüftbeugung gegen Widerstand → retrozökale Appendix</td></tr>
+      </table>
+      <div class="tip"><b>Rahmanian:</b> „Was würdest du noch zuerst machen?" → <b>Auskultieren!</b></div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 7 – volle Breite ══ -->
+  <!-- ══ Neue Blöcke ══ -->
+  <div class="block">
+    <span class="lbl">Cholezystitis &amp; Notfälle im Abdomen</span>
+    <div class="card">
+      <div class="ct">Tokyo Guidelines TG18 <span class="hot">★ Protokoll</span></div>
+      <div class="q">Cholezystitis – Klinik, Diagnostik, Therapie?</div>
+      <div class="a"><b>Charcot-Trias</b> (Cholangitis!): Fieber + Ikterus + re. OB-Schmerz.<br>
+      <b>Murphy-Zeichen:</b> tief unter re. Rippenbogen tasten, Patient einatmen → Schmerz + Atemstop = <mark>Cholezystitis!</mark><br>
+      Labor: CRP↑, Leukozyten↑, ggf. Bilirubin↑, AP↑, GGT↑.<br>
+      Diagnostik: <b>Sono Abdomen</b> (1. Wahl) → verdickte GB-Wand &gt;4 mm, Gallensteine, perichol. Flüssigkeit, Sono-Murphy positiv. CT bei Komplikationen.<br>
+      Therapie: Antibiose (Piperacillin/Tazobactam) + <b>laparoskopische Cholezystektomie</b> innerhalb 72h (Grad I/II). Grad III (septisch) → erst Stabilisierung.</div>
+      <div class="q">Tokyo-Schweregrade (TG18)?</div>
+      <div class="a"><b>Grad I (leicht):</b> Keine Organfunktionsstörung. <b>Grad II (mittel):</b> WBC &gt;18.000, tastbare Resistenz, Dauer &gt;72h. <b>Grad III (schwer):</b> Organdysfunktion (Schock, Nierenversagen, Ikterus).</div>
+      <div class="q">Courvoisier-Zeichen?</div>
+      <div class="a">Prall-elastische, <b>schmerzlose</b> Gallenblasenvergrößerung = <mark>Pankreaskopf-CA!</mark> (kein Stein – Stein macht Schrumpfgallenblase).</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">ZVK-Anlage &amp; Seldinger-Technik</span>
+    <div class="card">
+      <div class="ct">Schritt für Schritt + Komplikationen <span class="hot">★ Protokoll WS 2021/22</span></div>
+      <div class="q">Seldinger-Technik – Ablauf?</div>
+      <div class="a">1. Sonographisch gesteuerte Punktion (Hohlnadel) · 2. Führungsdraht (J-Tip) durch Nadel vorschieben (widerstandslos!) · 3. Nadel entfernen, <b>Draht festhalten!</b> · 4. Hautschnitt + Dilatator über Draht · 5. Katheter über Draht vorschieben · 6. Draht komplett entfernen · 7. Lagekontrolle: <b>Rö-Thorax obligat!</b></div>
+      <div class="q">Zugangswege – welcher wann?</div>
+      <div class="a"><b>V. jugularis interna re.</b> (Standard): geradliniger Weg, sonographisch gut, komprimierbar bei Blutung.<br>
+      <b>V. subclavia:</b> geringe Infektionsrate, hoher Komfort, aber <mark>Pneumothoraxgefahr!</mark> und nicht komprimierbar.<br>
+      <b>V. femoralis:</b> Notfall/Reanimation. Höchste Infektions- + Thromboserate.</div>
+      <div class="q">Korrekte Spitzenposition + Komplikationen?</div>
+      <div class="a">Spitze am <b>kavoatrialen Übergang</b> (Höhe Carina im Rö-Thorax).<br>
+      Komplikationen: <b>Pneumothorax</b> (Subclavia!) · Arterielle Fehlpunktion · Katheter-assoziierte Sepsis (CRBSI) · Luftembolie (→ Linksseitenlage + Kopftieflagerung = Durant-Manöver).</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Lungenkarzinom</span>
+    <div class="card">
+      <div class="ct">NSCLC vs. SCLC · TNM · Epidemiologie <span class="hot">★ Protokoll</span></div>
+      <div class="a"><b>NSCLC (~85%):</b><br>
+      · <b>Adeno-CA</b> (häufigste!): peripher, Nichtraucher/Frauen, EGFR/ALK-Mutationen, Lepidisch wachsend.<br>
+      · <b>Plattenepithel-CA</b>: zentral, Raucher, Kavernen, Keratin-Perlen, Paraneoplastisch: PTHrP → Hyperkalzämie.<br>
+      · <b>Großzellig</b>: undifferenziert, peripher.<br>
+      <b>SCLC (~15%):</b> zentral/hilär, neuroendokrin, frühe Metastasierung. Paraneoplastisch: SIADH, Cushing, Lambert-Eaton.</div>
+      <div class="q">TNM-Staging + Therapie?</div>
+      <div class="a"><b>T</b> = Tumorgröße/-invasion · <b>N</b> = Lymphknoten (N0/1/2/3) · <b>M</b> = Fernmetastasen.<br>
+      <b>Stadium I–II:</b> Chirurgie (Lobektomie). <b>Stadium III:</b> simultane Radiochemotherapie. <b>Stadium IV:</b> Immuntherapie (Pembrolizumab bei PD-L1 ≥50%), EGFR → Osimertinib, ALK → Alectinib.</div>
+      <div class="q">Epidemiologie?</div>
+      <div class="a">Häufigste krebsbedingte Todesursache weltweit (♂ + ♀). Inzidenz steigend bei Frauen (Adeno-CA). Hauptrisikofaktor: <b>Rauchen</b> (Plattenepithel-CA + SCLC). EGFR-Mutation bei Nie-Rauchern häufiger.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Koma – Definition &amp; Differenzialdiagnosen</span>
+    <div class="card">
+      <div class="ct">GCS + Ursachen + Vorgehen <span class="hot">★ Protokoll</span></div>
+      <div class="q">Definition Koma + Glasgow Coma Scale?</div>
+      <div class="a"><b>Koma:</b> Zustand aufgehobenen Bewusstseins – Patient nicht erweckbar, keine gezielte Reaktion auf Außenreize.<br>
+      <b>GCS:</b> Augenöffnen (1–4) + Verbale Reaktion (1–5) + Motorische Reaktion (1–6) = <b>3–15 Punkte</b>.<br>
+      GCS ≤8 = <mark>Koma!</mark> → Intubationsindikation prüfen.</div>
+      <div class="q">Differenzialdiagnosen komatöser junger Patient?</div>
+      <div class="a"><b>Metabolisch:</b> Hypoglykämie (häufigste!), DKA (Acetongeruch), HHS, Urämie, Leberversagen (Foetor hepaticus).<br>
+      <b>Toxisch:</b> Alkohol, Drogen, Medikamente (Benzos, Opioide → Miosis!).<br>
+      <b>Neurologisch:</b> Schlaganfall, Hirnblutung, Meningitis/Enzephalitis, Epilepsie (postiktal).<br>
+      <b>Traumatisch:</b> SHT, Epidural-/Subduralhämatom.</div>
+      <div class="q">Sofortvorgehen?</div>
+      <div class="a">ABCDE · BZ sofort messen! (Glukose 40% i.v. bei Hypoglykämie) · Pupillen (Anisokorie = Einklemmung!) · GCS dokumentieren · EKG · CT Schädel.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">pAVK &amp; Fontaine-Stadien</span>
+    <div class="card">
+      <div class="ct">Periphere arterielle Verschlusskrankheit <span class="hot">★ Protokoll WS 2021/22</span></div>
+      <table>
+        <tr><th>Stadium</th><th>Klinik</th><th>Therapie</th></tr>
+        <tr><td><b>I</b></td><td>Keine Beschwerden (Zufallsbefund)</td><td>RF-Modifikation, ASS, Statin</td></tr>
+        <tr><td><b>IIa</b></td><td>Schmerzfreie Gehstrecke <b>&gt;200 m</b></td><td>Gehtraining! + konservativ</td></tr>
+        <tr><td><b>IIb</b></td><td>Schmerzfreie Gehstrecke <b>&lt;200 m</b></td><td>PTA (Stent) oder Bypass</td></tr>
+        <tr><td><b>III</b></td><td>Ruheschmerz (nachts, Bein tief lagern!)</td><td>Revaskularisation dringend</td></tr>
+        <tr><td><b>IV</b></td><td>Nekrose/Gangrän/Ulkus</td><td>Revaskularisation oder Amputation</td></tr>
+      </table>
+      <div class="q">ABI (Knöchel-Arm-Index)?</div>
+      <div class="a">Normal: <b>0,9–1,3</b>. pAVK: &lt;0,9. Kritische Ischämie: &lt;0,5. &gt;1,3 = Mediasklerose (nicht komprimierbar, bei DM!).</div>
+      <div class="q">Bypass-Indikation + Gefäßwahl?</div>
+      <div class="a">Gelenkübergreifende/lange Stenosen → Bypass. <b>Femoropoplitealer Bypass</b> (oberhalb Knie: V. saphena magna oder Dacron; unterhalb Knie: nur V. saphena magna!).</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Frakturheilung</span>
+    <div class="card">
+      <div class="ct">Primär vs. sekundär + Klassifikationen <span class="hot">★ Protokoll</span></div>
+      <div class="q">Primäre vs. sekundäre Knochenheilung?</div>
+      <div class="a"><b>Primär (direkte Heilung):</b> Nur bei absoluter Stabilität (Plattenosteosynthese, Spaltbreite &lt;0,01 mm) → kein Kallus! Cutting cones bohren sich direkt durch den Knochen.<br>
+      <b>Sekundär (indirekte Heilung):</b> Normale Frakturheilung mit <b>Kallus</b>. 4 Phasen:<br>
+      1. Hämatom (1–2d) · 2. Entzündung/Granulationsgewebe (1–2 Wo.) · 3. <b>Kallus</b> (weiches → hartes Kallus, 3–12 Wo.) · 4. Remodelling (Monate bis Jahre).</div>
+      <div class="q">AO-Klassifikation?</div>
+      <div class="a"><b>A</b> = einfache Fraktur (Quer, Schräg, Spiral) · <b>B</b> = Keilfraktur · <b>C</b> = komplexe Trümmerfraktur. Zahl vor dem Buchstaben = Knochen + Segment (z.B. 32 = Femurschaft).</div>
+      <div class="q">Störungen der Frakturheilung?</div>
+      <div class="a"><b>Verzögert</b> (&gt;4 Monate kein Kallus) · <b>Pseudarthrose</b> (Falschgelenk, keine knöcherne Überbrückung nach 6–8 Monaten) · Ursachen: Instabilität, Infektion, Minderdurchblutung, DM, Rauchen.</div>
+    </div>
+  </div>
+
+  <!-- ══ Rahmanian Falleinstiege ══ -->
+  <div class="block-wide">
+    <span class="lbl">Rahmanian – Typische Falleinstiege Tag 2 (aus allen Protokollen)</span>
+    <div class="card">
+      <div class="ct">Welcher Einstieg führt wohin? · Immer am Ende: Röntgen-Thorax! · 15 min pro Prüfling, 4 Runden</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 6pt; margin-top: 4pt;">
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            🦵 Fall 1 – Ältere Patientin mit plötzlichem Beinschmerz
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> „Ältere Patientin auf Station klagt plötzlich über stärkste Schmerzen im Bein. Wie gehen Sie vor?"<br><br>
+            <b>Ziel:</b> <mark>Akuter arterieller Extremitätenverschluss</mark><br><br>
+            <b>Folgefragen:</b><br>
+            → DD: TVT vs. arterieller Verschluss (Lagerung!)<br>
+            → 6 P's aufzählen<br>
+            → Ursachen: Embolie ca. 50% + Thrombose ca. 50%!<br>
+            → pAVK Fontaine-Stadien<br>
+            → Therapie: Heparin sofort + Fogarty/Ballonkatheter<br>
+            → Komplikationen: Reperfusionssyndrom, CK↑, K⁺↑<br>
+            → Kompartmentsyndrom: 4 Logen + Dermatofasziotomie
+          </div>
+        </div>
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            💔 Fall 2 – Patient mit KHK / nach Bypass-OP
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> „Patient mit KHK und pAVK kommt zur Bypass-OP" <i>oder</i> „Patient nach Bypass-OP entwickelt Schmerzen im Bein"<br><br>
+            <b>Ziel:</b> <mark>Bypass-Gefäße + KHK-Management</mark><br><br>
+            <b>Folgefragen:</b><br>
+            → LIMA → RIVA: warum erste Wahl?<br>
+            → V. saphena magna vs. A. radialis<br>
+            → Allen-Test vorführen (beidseits!)<br>
+            → PTCA vs. Bypass (SYNTAX-Score, DM, 3-Gefäß)<br>
+            → Antikoagulation post-OP: wann NMH, wann DOAK?<br>
+            → Dann oft: pAVK Fontaine + femoropoplitealer Bypass
+          </div>
+        </div>
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            🫀 Fall 3 – Patient mit Thoraxschmerzen / CT-Angio vorgelegt
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> „50-jähriger Mann mit Thoraxschmerzen wird eingeliefert, RR und HF stabil" <i>oder</i> CT-Angio wird vorgelegt<br><br>
+            <b>Ziel:</b> <mark>Aortendissektion Stanford A oder B</mark><br><br>
+            <b>Folgefragen:</b><br>
+            → Stanford A vs. B unterscheiden<br>
+            → Stanford A: Notfall-OP sofort, ~1%/h Mortalität!<br>
+            → Stanford B: TEVAR oder konservativ<br>
+            → Non-A-Non-B: kein Stent (Kopfgefäß-Abgänge)<br>
+            → Frozen Elephant Trunk: was, warum „Frozen"?<br>
+            → Komplikationen: AI, Tamponade, Mesenterialischämie<br>
+            → Ab wann OP beim Aneurysma? (&gt;5,5 cm Ascendens)
+          </div>
+        </div>
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            🫁 Fall 4 – Patient mit akutem Abdomen / Bauchschmerzen
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> „Patient mit akuten Bauchschmerzen" <i>oder</i> „älterer Herr mit linksseitigem Unterbauchschmerz"<br><br>
+            <b>Ziel:</b> <mark>Ileus oder Divertikulitis</mark><br><br>
+            <b>Folgefragen:</b><br>
+            → DD akutes Abdomen (Appendizitis, Divertikulitis, Ileus, Perforation, Mesenterialischämie)<br>
+            → Ileus: mechanisch vs. paralytisch, Auskultation!<br>
+            → Strangulierender Ileus → Notfall-OP &lt;6h<br>
+            → Divertikulitis: CDD-Klassifikation (Typ 1a–2c2)<br>
+            → Dann Appendizitis-Zeichen vorführen (McBurney, Blumberg, Rovsing)<br>
+            → Cholezystitis: Murphy-Zeichen, Tokyo-Grade
+          </div>
+        </div>
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            🩹 Fall 5 – Tag 1: Anknüpfen an den Arztbrief-Patienten
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> Rahmanian knüpft an die Diagnose des zugewiesenen Patienten an — z.B. KHK → Bypass, VHF → Embolie, Aortenaneurysma → Stanford<br><br>
+            <b>Ziel:</b> <mark>Flexibel — je nach Patient</mark><br><br>
+            <b>Typische Anknüpfungen aus Protokollen:</b><br>
+            → Patient mit Klappe → Auskultation + Duke-Kriterien<br>
+            → Patient mit ZVK → Seldinger-Technik + Komplikationen<br>
+            → Patient mit Wunde → Wundheilung primär/sekundär/tertiär<br>
+            → Patient mit Thoraxdrainage → Pneu Diagnostik + Therapie<br>
+            → Immer: Untersuchung vormachen (Abdomen palpieren, Lunge abhören)
+          </div>
+        </div>
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            🩻 Immer am Ende: Röntgen-Thorax
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Jeder Prüfling bekommt ein Röntgenbild</b> — immer dieselben aus den Altprotokollen!<br><br>
+            <b>Typische Bilder:</b><br>
+            → <mark>Fassthorax bei COPD</mark> (quergestellte Rippen, abgeflachte Zwerchfellkuppen, Rippenfrakturen durch Kortikoide)<br>
+            → <mark>Pneumothorax + Bülau-Drainage</mark> (Pneulinie, Mediastinalshift, Sog angelegt?)<br>
+            → <mark>Fremdmaterial</mark> (Schrittmacher-Elektroden, Kunstklappen, ZVK-Spitze auf Höhe Carina)<br>
+            → Selten: Weichteilemphysem, Seropneumothorax<br><br>
+            <b>Rahmanian will:</b> Systematik + direkt zur Pathologie, nicht alles beschreiben!
+          </div>
+        </div>
+
+      </div>
+      <div class="tip" style="margin-top:6pt"><b>Rahmanian-Methode:</b> Fragt als „guided tour" — lobt wenn richtig, leitet wenn falsch. Will direkt zum Thema. Fragt 100% Altprotokolle. Am Ende immer ein Röntgenbild.</div>
+    </div>
+  </div>
+
+  <div class="block-wide">
+    <span class="lbl">High-Yield Fallen &amp; Häufigste Themen nach Protokollfrequenz</span>
+    <div class="card">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8pt;">
+        <div>
+          <div class="ct" style="margin-bottom:4pt">Diese Antworten kosten Punkte wenn falsch</div>
+          <ul class="c">
+            <li><mark><b>Embolie vs. Thrombose: ca. 50/50</b></mark> – nicht 80/20!</li>
+            <li><b>AI auskultieren:</b> Erb-Punkt (3. ICR li) – nicht 2. ICR rechts!</li>
+            <li><b>Stanford A:</b> ~1%/h Mortalität → absoluter Notfall</li>
+            <li><b>Frozen</b> = gestenteter Anteil (nicht einfach „Prothese")</li>
+            <li><b>Trikuspidal mechanisch:</b> epikardiale Sonden (keine transvenösen!)</li>
+            <li><b>Non-A-Non-B:</b> kein Stent (zu viele Kopfgefäß-Abgänge)</li>
+            <li><b>Vegetationsgröße OP:</b> &gt;2 cm (nicht &gt;1 cm)</li>
+            <li><b>Art. Verschluss:</b> Bett flach lagern – nicht hochlagern!</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ct" style="margin-bottom:4pt">Priorisierung nach Protokollfrequenz</div>
+          <ol class="c">
+            <li><b>Klappenvitien + Auskultation</b> – fast jedes Protokoll</li>
+            <li><b>Bypass-Gefäße / Allen-Test</b></li>
+            <li><b>Aortendissektion Stanford + Frozen Elephant Trunk</b></li>
+            <li><b>6 P's + Kompartmentsyndrom</b></li>
+            <li><b>VAC + Wundheilungstypen</b></li>
+            <li><b>Schrittmacher-Code (DDD, VVI, AAI)</b></li>
+            <li><b>Hernien direkt/indirekt + Ileus</b></li>
+            <li><b>Divertikulitis-Stadien</b></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /grid -->
+
+<div class="ftr">
+  <span>M3-Prüfungsskript · Prof. Rahmanian (Chirurgie) · aus 6+ Protokollen WS 2023/24 – WS 2025/26</span>
+  <span>Alle Angaben nach bestem Wissen · keine Gewähr · Stand 2025</span>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>

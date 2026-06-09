@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Draube – Prüfungsskript A4</title>
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --g:   #1a5c8a;
+  --gm:  #2e86c1;
+  --gl:  #eaf4fb;
+  --gb:  #85c1e9;
+  --ink: #1c2833;
+  --mid: #4a5568;
+  --rule:#aed6f1;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 8pt; line-height: 1.42;
+  color: var(--ink); background: #e8e8e8;
+}
+.page {
+  width: 210mm; margin: 8mm auto;
+  padding: 11mm 12mm 12mm;
+  background: white; box-shadow: 0 2px 14px rgba(0,0,0,0.18);
+}
+
+.hdr {
+  border-bottom: 2.5pt solid var(--g);
+  padding-bottom: 5pt; margin-bottom: 8pt;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.hdr h1 { font-size: 12.5pt; font-weight: 800; color: var(--g); line-height: 1.2; }
+.hdr h1 em {
+  font-style: normal; font-size: 7pt; font-weight: 700;
+  background: var(--g); color: white;
+  padding: 1.5pt 6pt; border-radius: 3pt; margin-left: 5pt; vertical-align: middle;
+}
+.hdr .sub { font-size: 6.8pt; color: var(--mid); text-align: right; line-height: 1.55; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6pt;
+}
+
+.block-wide {
+  grid-column: 1 / -1;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.block {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.lbl {
+  display: block; font-size: 6.3pt; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1pt;
+  color: white; background: var(--g);
+  padding: 2.5pt 6pt; border-radius: 3pt 3pt 0 0;
+}
+
+.card {
+  border: 0.5pt solid var(--gb); border-left: 2.5pt solid var(--g);
+  border-radius: 0 3pt 3pt 3pt;
+  padding: 5pt 6pt 4pt 5pt; background: white;
+}
+
+.ct {
+  font-size: 8.2pt; font-weight: 700; color: var(--g);
+  border-bottom: 0.5pt solid var(--rule);
+  padding-bottom: 2pt; margin-bottom: 3pt; line-height: 1.3;
+}
+.ct .hot {
+  font-size: 6pt; font-weight: 700;
+  background: var(--gl); color: var(--g);
+  padding: 1pt 4pt; border-radius: 2pt; margin-left: 4pt; vertical-align: middle;
+}
+
+.q {
+  font-size: 7.6pt; font-style: italic; color: var(--mid);
+  border-left: 1.8pt solid var(--gm); padding-left: 4pt;
+  margin: 2.5pt 0 1.5pt; line-height: 1.35;
+}
+.a { font-size: 7.8pt; line-height: 1.48; padding-left: 1pt; margin-bottom: 2.5pt; }
+.a b { font-weight: 700; }
+.a br { display: block; margin-top: 1.2pt; }
+
+table {
+  width: 100%; border-collapse: collapse; font-size: 7.2pt; margin: 2.5pt 0;
+  page-break-inside: avoid; break-inside: avoid;
+}
+th { background: var(--gl); font-weight: 700; padding: 2pt 3.5pt; border: 0.5pt solid var(--gb); text-align: left; }
+td { padding: 1.8pt 3.5pt; border: 0.5pt solid #aed6f1; vertical-align: top; line-height: 1.36; }
+tr:nth-child(even) td { background: #f5f9fd; }
+
+ul.c, ol.c { padding-left: 10pt; margin: 2pt 0 2.5pt; }
+ul.c li, ol.c li { font-size: 7.8pt; line-height: 1.4; margin-bottom: 1.5pt; }
+
+.tip {
+  background: #fffbea; border-left: 2pt solid #c9a800;
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #4a3800;
+}
+.warn {
+  background: #fef5ec; border-left: 2pt solid #e67e22;
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #6e3200;
+}
+.danger {
+  background: #fef2f0; border-left: 2pt solid #c0392b;
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #7b1f1f;
+}
+.ok {
+  background: #eafaf1; border-left: 2pt solid #1e8449;
+  padding: 2.5pt 5pt; border-radius: 0 2pt 2pt 0;
+  font-size: 7.2pt; line-height: 1.38; margin: 2.5pt 0; color: #145a32;
+}
+
+mark   { background: #d6eaf8; padding: 0 1.5pt; border-radius: 1pt; }
+mark.r { background: #fadbd8; }
+
+.ftr {
+  margin-top: 9pt; border-top: 0.5pt solid var(--rule);
+  padding-top: 3.5pt; font-size: 6.2pt; color: #aaa;
+  display: flex; justify-content: space-between;
+}
+
+.btn {
+  position: fixed; top: 14px; right: 18px;
+  background: var(--g); color: white; border: none;
+  padding: 9px 20px; border-radius: 7px; font-size: 13px;
+  font-weight: 600; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22); z-index: 999;
+}
+.btn:hover { background: var(--gm); }
+
+@media print {
+  @page { size: A4 portrait; margin: 10mm 11mm 11mm 11mm; }
+  body  { background: white; }
+  .page { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .btn  { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<button class="btn" onclick="window.print()">🖨 Drucken / Als PDF</button>
+
+<div class="page">
+
+<div class="hdr">
+  <div>
+    <h1>Dr. Draube – Prüfungsskript <em>Innere Medizin</em></h1>
+    <div style="font-size:6.8pt;color:var(--mid);margin-top:2pt">
+      Direkte Antworten · aus 7+ Protokollen (SS 2013 – WS 2025/26) · M3
+    </div>
+  </div>
+  <div class="sub">
+    Sehr nett · bestätigt · hilft · 100% Altfragen · kein Hämatoonkologie-Exzess<br>
+    Tag 1: Körperliche Untersuchung am Patienten · Tag 2: EKG-Analyse (<mark>AV-Block III° + VHF mitbringen!</mark>)
+  </div>
+</div>
+
+<div class="grid">
+
+
+  <!-- ══ Zeile 1 ══ -->
+  <div class="block">
+    <span class="lbl">Lungenuntersuchung</span>
+    <div class="card">
+      <div class="ct">Inspektion → Palpation → Perkussion → Auskultation <span class="hot">★ jedes Protokoll</span></div>
+      <div class="q">Stimmfremitus – wann verstärkt, wann abgeschwächt?</div>
+      <div class="a">Handflächen beidseits auf Thorax, Patient sagt „99", seitenvergleichend.<br>
+      <b>Verstärkt</b> = Pneumonie/Infiltrat (solides Gewebe leitet besser).<br>
+      <b>Abgeschwächt</b> = Pneumothorax, Pleuraerguss, Emphysem.</div>
+      <div class="q">Perkussion – gedämpft vs. hypersonor?</div>
+      <div class="a"><b>Gedämpft</b> = Pneumonie, Atelektase, Erguss. <b>Hypersonor</b> = Emphysem, Pneumothorax. Lungenverschieblichkeit normal: <b>4–6 cm</b>.</div>
+      <div class="q">RGs – Pneumonie vs. Lungenödem?</div>
+      <div class="a"><b>Feinblasig klingend</b> = Pneumonie (Exsudat in Alveolen, offene Verbindung).<br>
+      <b>Feinblasig nicht klingend</b> = Lungenödem (subpleural, keine Verbindung).<br>
+      Giemen/Brummen = Obstruktion. Pleurareiben = Pleuritis.</div>
+      <div class="q">Bronchophonie?</div>
+      <div class="a">Patient flüstert „66" → über Infiltrat deutlich hörbar. Stimmfremitus + Bronchophonie ↑ = <mark>Pneumonie!</mark></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Zyanose &amp; Abdominaluntersuchung</span>
+    <div class="card">
+      <div class="ct">Zentral vs. peripher + Leber/Milz <span class="hot">★ Tag 1, Protokoll</span></div>
+      <table>
+        <tr><th></th><th>Zentrale Zyanose</th><th>Periphere Zyanose</th></tr>
+        <tr><td><b>Zunge</b></td><td><mark>Blau!</mark> Schleimhäute betroffen</td><td>Normal</td></tr>
+        <tr><td><b>Recap-Test</b></td><td>Bleibt blau trotz Wärmen</td><td>Bessert sich nach Reiben</td></tr>
+        <tr><td><b>SaO₂</b></td><td>Erniedrigt (arteriell)</td><td>Normal</td></tr>
+      </table>
+      <div class="q">Murphy, Courvoisier, Auskratzen, Milz?</div>
+      <div class="a"><b>Murphy</b>: tief unter re. Rippenbogen tasten, einatmen → Schmerz + Atemstop = <mark>Cholezystitis!</mark><br>
+      <b>Courvoisier</b>: schmerzlose GB-Vergrößerung = <mark>Pankreaskopf-CA!</mark><br>
+      <b>Auskratzmethode</b>: Stethoskop auf Leber, kratzen → Klang lauter über Gewebe → Größe (normal <b>10–12 cm</b>).<br>
+      <b>Milz in Rechtsseitenlage!</b> (nicht links – Prüfungsfehler).</div>
+      <div class="q">Leberhautzeichen?</div>
+      <div class="a">Spider naevi · Palmarerythem · Caput medusae · Lacklippen/-zunge · Dupuytren · Uhrglasnägel · Weißnägel · Gynäkomastie</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 2 ══ -->
+  <div class="block">
+    <span class="lbl">EKG: AV-Blöcke I°–III°</span>
+    <div class="card">
+      <div class="ct">AV-Blöcke – Draube bringt AV-Block III° EKG mit! <span class="hot">★ jedes Protokoll</span></div>
+      <table>
+        <tr><th>Typ</th><th>EKG-Merkmal</th><th>Therapie</th></tr>
+        <tr><td><b>I°</b></td><td>PQ &gt;0,20s, alle P übergeleitet</td><td>Keine (Kontrolle)</td></tr>
+        <tr><td><b>II° Wenckebach</b></td><td>PQ progressiv länger → QRS fällt aus, Reset. Periodisch.</td><td>Oft keine, Beobachtung</td></tr>
+        <tr><td><b>II° Mobitz II</b></td><td>Konstantes PQ, plötzlicher QRS-Ausfall. <mark>Gefährlich!</mark></td><td>Schrittmacher!</td></tr>
+        <tr><td><b>III° (total)</b></td><td>P + QRS vollständig dissoziiert. Breiter Ersatzrhythmus 30–45/min. <mark>Adams-Stokes!</mark></td><td>Temporär- → Perm.-SM (DDD/VVI)</td></tr>
+      </table>
+      <div class="q">Warum Bradykardie bei VHF toleriert?</div>
+      <div class="a">AV-Knoten lässt zufällig durch → <b>Schutzfunktion</b>: verhindert Kammer-VF.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Vorhofflimmern &amp; CHA₂DS₂-VASc</span>
+    <div class="card">
+      <div class="ct">EKG + Therapie + Score <span class="hot">★ bringt VHF-EKG mit!</span></div>
+      <div class="q">EKG VHF – was sehe ich?</div>
+      <div class="a">Keine P-Wellen · <b>absolute Arrhythmie</b> · Flimmerwellen f 350–600/min.</div>
+      <div class="q">Therapie: Frequenz- vs. Rhythmuskontrolle + Antiarrhythmika?</div>
+      <div class="a"><b>Frequenzkontrolle:</b> Betablocker, Verapamil/Diltiazem, Digitalis (bei HI).<br>
+      <b>Flecainid/Propafenon</b> = „Pill in the pocket" (parox. VHF, kein Strukturschaden).<br>
+      <b>Amiodaron</b> = bei struktureller Herzerkrankung. <b>PV-Isolation</b> = kurativ.</div>
+      <div class="q">CHA₂DS₂-VASc – Score?</div>
+      <div class="a">C=HI(1) · H=Hypertonie(1) · <b>A₂=Alter≥75(2)</b> · D=DM(1) · <b>S₂=Stroke/TIA(2)</b> · V=Vaskulär(1) · A=65–74J(1) · Sc=weiblich(1).<br>
+      <b>DOAK ab:</b> Männer ≥2 · Frauen ≥3.</div>
+      <div class="danger"><b>Verapamil/Digitalis bei WPW + VHF = absolut KI!</b> → Refraktärzeit ↓ → VF!</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 3 ══ -->
+  <div class="block">
+    <span class="lbl">Hinterwandinfarkt &amp; Aortenstenose</span>
+    <div class="card">
+      <div class="ct">STEMI + RV-Infarkt + AS-Synkope <span class="hot">★ Protokoll WS 2025/26</span></div>
+      <div class="q">Hinterwandinfarkt – EKG-Befund?</div>
+      <div class="a">ST-Hebungen in <b>II, III, aVF</b>. Reciproke ST-Senkungen I, aVL.<br>
+      <b>Cave RV-Beteiligung</b> (V3R, V4R) → RV-Infarkt.</div>
+      <div class="danger"><b>RV-Infarkt: kein Nitrat!</b> Vorlastabhängig → RR↓↓ → Schock. Kein Morphin (verzögert P2Y12-Resorption!).</div>
+      <div class="q">Soforttherapie STEMI?</div>
+      <div class="a">ASS 250 mg i.v. + Ticagrelor 180 mg · Heparin · <b>Door-to-Balloon &lt;90 min!</b><br>
+      Post-MI: <mark>ACE-Hemmer!</mark> (oft vergessen) + Betablocker + Statin.</div>
+      <div class="q">Aortenstenose – wann TAVI, wann SAVR, Belastungssynkope?</div>
+      <div class="a">OP bei Symptomen (Dyspnoe, Angina, <b>Synkope!</b>) oder LVEF &lt;50%.<br>
+      <b>TAVI</b>: ≥75 J / hohes OP-Risiko. <b>SAVR</b>: &lt;75 J / niedriges Risiko.<br>
+      Belastungssynkope: fixes SV → Peripherie-VD überwiegt → RR↓ → <mark>Hochrisikozeichen!</mark></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">LAE &amp; DOAKs</span>
+    <div class="card">
+      <div class="ct">TVT-Zeichen, Wells, PESI, Lyse <span class="hot">★ jedes Protokoll</span></div>
+      <div class="q">TVT-Zeichen vorführen?</div>
+      <div class="a"><b>Homans:</b> Dorsalflexion Fuß → Wadenschmerz.<br>
+      <b>Meyer:</b> Streckendruckschmerz V. tibialis posterior (medialer Unterschenkel).<br>
+      <b>Payr:</b> Druckschmerz Fußsohle / medialer Fußrand.</div>
+      <div class="q">LAE – EKG + Diagnostik?</div>
+      <div class="a">S₁Q₃-Typ · T-Negativierungen V1–V4 · Sinustachykardie · (in)kompletter RSB · Rechtstyp.<br>
+      Goldstandard: <b>CT-PA.</b> Cave KM: Allergie + Nierenfunktion!</div>
+      <div class="q">PESI + Therapie nach Schwere?</div>
+      <div class="a"><b>sPESI 0</b> = ambulant + DOAK. <b>Intermediär-hoch</b> = stationär. <b>Hochrisiko (Schock)</b>: <mark>Sofortlyse</mark> Alteplase 100 mg/2h oder Embolektomie.</div>
+      <div class="q">DOAKs – Substanzen, Antagonisten, KI?</div>
+      <div class="a"><b>Xa-Hemmer:</b> Rivaroxaban, Apixaban, Edoxaban. <b>IIa:</b> Dabigatran.<br>
+      Antagonisten: <b>Idarucizumab</b> (Dabigatran) · <b>Andexanet alfa</b> (Xa-Hemmer).</div>
+      <div class="danger"><b>DOAKs KI:</b> Mechanische Herzklappen + triple-pos. APS → Marcumar!</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 4 ══ -->
+  <div class="block">
+    <span class="lbl">Diabetes – DKA vs. HHS</span>
+    <div class="card">
+      <div class="ct">Koma-Differenzierung + Therapie <span class="hot">★ jedes Protokoll</span></div>
+      <table>
+        <tr><th></th><th>DKA (Typ 1)</th><th>HHS (Typ 2)</th></tr>
+        <tr><td><b>BZ</b></td><td>250–600 mg/dl</td><td><b>&gt;600 mg/dl</b></td></tr>
+        <tr><td><b>pH</b></td><td>&lt;7,35 (Azidose!)</td><td>Normal (&gt;7,3)</td></tr>
+        <tr><td><b>Ketone</b></td><td>↑↑ Acetongeruch!</td><td>Normal/leicht ↑</td></tr>
+        <tr><td><b>Osmolalität</b></td><td>Leicht ↑ (~320)</td><td>↑↑ &gt;320 mOsm/kg</td></tr>
+        <tr><td><b>Atemtyp</b></td><td><b>Kussmaul-Atmung</b></td><td>Normal/Tachypnoe</td></tr>
+      </table>
+      <div class="q">Therapie DKA – was zuerst?</div>
+      <div class="a">1. <b>Viel NaCl 0,9%</b> (1–2 l/h initial).<br>
+      2. <b>K⁺ kontrollieren</b> – Insulin erst wenn K⁺ <mark>≥3,5 mmol/l!</mark> (Insulin treibt K⁺ intrazellulär → Hypo + Arrhythmie).<br>
+      3. Normalinsulin 0,1 IE/kg/h i.v. · BZ max 50 mg/dl/h senken.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Antidiabetika &amp; Schilddrüse</span>
+    <div class="card">
+      <div class="ct">Alle Substanzklassen + Hyperthyreose <span class="hot">★ Protokoll</span></div>
+      <div class="q">Antidiabetika – alle + Mechanismus?</div>
+      <div class="a"><b>Metformin</b> – Biguanid, Glukoneogenese↓ (AMPK). KI: eGFR &lt;30, KM-Gabe.<br>
+      <b>SGLT2-Hemmer</b> (Empagliflozin) – Glukosurie, kardio-/nephroprotektiv (EMPA-REG).<br>
+      <b>GLP-1-RA</b> (Semaglutid) – Inkretin↑, Appetit↓, kardioprotektiv (LEADER).<br>
+      <b>DPP4-Hemmer</b> (Sitagliptin) – GLP-1 länger, gewichtsneutral.<br>
+      <b>Sulfonylharnstoffe</b> (Glibenclamid) – K-ATP-Kanal → Insulinsekretion↑. Cave: <mark>Hypo!</mark><br>
+      <b>Insulin</b> – Glargin (Basal 1×/d) + Aspart/Lispro (Bolus zu Mahlzeiten).</div>
+      <div class="q">Hyperthyreose + thyreotoxische Krise?</div>
+      <div class="a"><b>M. Basedow</b> (häufigste!): TRAK↑, Merseburger Trias. Therapie: <b>Thiamazol</b> + <b>Propranolol</b> sofort.<br>
+      <b>Krise:</b> Auslöser: jodhaltiges KM, Amiodaron(!). Therapie: Na-Perchlorat + Thiamazol hoch + Propranolol + Hydrokortison i.v. + Intensiv.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Zeile 5 ══ -->
+  <div class="block">
+    <span class="lbl">Hämatologie</span>
+    <div class="card">
+      <div class="ct">B12-Anämie &amp; Thrombozytopenie <span class="hot">★ Protokoll WS 2025/26</span></div>
+      <div class="q">Hyperchrom-makrozytäre Anämie – B12-Mangel?</div>
+      <div class="a"><b>Perniziöse Anämie:</b> AK gegen Parietalzellen → kein Intrinsic Factor → B12-Resorption im term. Ileum↓.<br>
+      Labor: B12↓ · Hb↓ · <b>MCV↑</b> · hypersegmentierte Neutrophile · LDH↑.<br>
+      <b>Funikuläre Myelose</b> (B12-spezifisch!): Hinterstränge + Pyramidenbahn → Ataxie, Parästhesien, Lagesinnstörung.</div>
+      <div class="danger"><b>Cave:</b> Folsäure allein bei unerkanntem B12-Mangel → bessert Anämie, <mark>maskiert aber Neurologie!</mark> Immer zuerst B12 + Folsäure bestimmen!</div>
+      <div class="q">Thrombozytopenie – Ursachen?</div>
+      <div class="a">1. <b>Pseudothrombozytopenie</b> (EDTA!) → Citrat-Röhrchen zur Bestätigung.<br>
+      2. <b>ITP</b> – AK gegen Thrombozyten. Therapie: Dexamethason <mark>40 mg</mark> (nicht 4 mg!).<br>
+      3. Leukämie/Lymphom (Knochenmarkverdrängung).<br>
+      4. <b>Hypersplenismus</b> (Milz baut verstärkt ab) · 5. HIT II, DIC, TTP/HUS.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Endokarditis &amp; Synkope</span>
+    <div class="card">
+      <div class="ct">Duke-Kriterien + Janeway + Synkope-Einteilung <span class="hot">★ Protokoll</span></div>
+      <div class="q">Janeway-Läsionen vs. Osler-Knötchen?</div>
+      <div class="a"><b>Janeway:</b> schmerzlose hämorrhagische Makulae palmar/plantar = septische Embolien.<br>
+      <b>Osler:</b> schmerzhafte Knoten Finger-/Zehenbeere = Immunkomplex-Ablagerungen.</div>
+      <div class="q">Duke-Kriterien – Diagnose + Therapie?</div>
+      <div class="a">2 Haupt- ODER 1 Haupt + 3 Neben- ODER 5 Nebenkriterien.<br>
+      <b>Hauptkriterien:</b> ≥2 pos. BK (S. aureus, Streptokokken) ODER Echo: Vegetation/Abszess/neue Klappeninsuffizienz.<br>
+      Antibiotika: Ampicillin + Oxacillin + Gentamicin, 4–6 Wo. i.v. <mark>Kulturen vor Antibiotika!</mark></div>
+      <div class="q">Synkope – Einteilung?</div>
+      <div class="a">1. <b>Reflexsynkope</b> (häufigste): vasovagal, Situationssynkope.<br>
+      2. <b>Orthostatisch:</b> RR-Abfall ≥20 mmHg beim Aufstehen.<br>
+      3. <b>Kardial</b> (gefährlichste!): AV-Block III°, VT, AS-Belastungssynkope, HOCM, LAE.</div>
+    </div>
+  </div>
+
+
+  <!-- ══ Portale Hypertension + Herzinsuffizienz ══ -->
+  <div class="block">
+    <span class="lbl">Portale Hypertension &amp; Aszites</span>
+    <div class="card">
+      <div class="ct">Splenomegalie + Aszites + Varizenblutung <span class="hot">★ jedes Protokoll Tag 1</span></div>
+      <div class="q">Komplikationen der Leberzirrhose?</div>
+      <div class="a">Portale Hypertension → <b>Ösophagusvarizen</b> → Varizenblutung (Mortalität ~20%/Episode!) · <b>Aszites</b> · <b>Splenomegalie/Hypersplenismus</b> · Hepatische Enzephalopathie · HRS · HCC.</div>
+      <div class="q">Splenomegalie – Ursachen? (Draube will das hören!)</div>
+      <div class="a">1. <b>Portale Hypertension</b> (Zirrhose – häufigste!) · 2. Infekte (EBV, Malaria, Endokarditis) · 3. Hämatologisch (CML, hämolytische Anämien) · 4. Autoimmun (SLE, Felty-Syndrom).<br>
+      <b>Hypersplenismus:</b> vergrößerte Milz → ↑ Zellabbau → Panzytopenie.</div>
+      <div class="q">Aszites – Therapie + wo und wie punktieren?</div>
+      <div class="a">Stufe 1: <b>Spironolacton</b> 100–400 mg/d (1st Line, kaliumsparend).<br>
+      Stufe 2: + Furosemid 40–160 mg/d.<br>
+      Stufe 3: <b>Parazentese</b> (therapeutisch, bis 5 l) + Albumin 8 g/l abgelassenes Aszites.<br>
+      Punktionsstelle: <b>linker Unterbauch</b>, lateral des M. rectus abdominis (Mc-Burney-Höhe), unter Sonokontrolle. Wichtigste KI: Gerinnungsstörung, Ileus.</div>
+      <div class="q">Varizenblutung – Akuttherapie?</div>
+      <div class="a"><b>Terlipressin</b> (Vasopressin-Analogon) i.v. <b>sofort vor Endoskopie</b> + Ceftriaxon i.v. (Antibiotikaprophylaxe!) + Notfall-ÖGD &lt;12h → Varizenligatur. Bei unkontrollierbarer Blutung: <b>Sengstaken-Blakemore-Sonde</b> als Überbrückung bis TIPS.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <span class="lbl">Herzinsuffizienz &amp; Meningismus</span>
+    <div class="card">
+      <div class="ct">NYHA-Klassifikation + klinische Zeichen + Meningismus-Tests <span class="hot">★ Protokoll</span></div>
+      <div class="q">Herzinsuffizienz – klinische Zeichen?</div>
+      <div class="a"><b>Rechtsherzinsuffizienz:</b> Gestaute Halsvenen (JVP↑) · Stauungsleber/-Hepatomegalie · Knöchelödeme (beidseitig!) · Aszites · Hepatojugulärer Reflux.<br>
+      <b>Linksherzinsuffizienz:</b> Dyspnoe · Orthopnoe · PND (paroxysmale nächtliche Dyspnoe) · Lungenstauung (feuchte RGs basal) · Tachykardie.</div>
+      <div class="q">NYHA-Klassifikation?</div>
+      <div class="a"><b>I:</b> Keine Einschränkung bei normaler Belastung.<br>
+      <b>II:</b> Leichte Einschränkung – Beschwerden bei stärkerer Belastung (Treppen).<br>
+      <b>III:</b> Deutliche Einschränkung – Beschwerden schon bei leichter Belastung (Ankleiden).<br>
+      <b>IV:</b> Beschwerden in Ruhe / bei jeder Belastung.</div>
+      <div class="q">Meningismus-Tests vorführen?</div>
+      <div class="a"><b>Nackensteifigkeit:</b> Kinn passiv zur Brust → nicht möglich = <mark>Meningismus → Meningitis/SAB bis Beweis des Gegenteils!</mark><br>
+      <b>Kernig:</b> 90° Hüft + Knieflexion → Kniestreckung schmerzhaft/nicht möglich.<br>
+      <b>Brudzinski:</b> Passive Nackenbeugung → reflexartiges Anziehen der Beine.</div>
+    </div>
+  </div>
+
+  <!-- ══ Draube Falleinstiege ══ -->
+  <div class="block-wide">
+    <span class="lbl">Draube – Typische Falleinstiege Tag 2 (aus allen Protokollen)</span>
+    <div class="card">
+      <div class="ct">Welcher Einstieg führt wohin? Immer: Anamnese → Untersuchung → Diagnostik → Therapie → Komplikationen</div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 6pt; margin-top: 4pt;">
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            🍬 Fall 1 – Junger Patient, komischer Mundgeruch, bewusstlos
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> „Nach geringem Alkoholkonsum bewusstlos, riecht aber nicht nach Alkohol, sondern komisch" <i>oder</i> „Typ-1-Diabetiker beim Kaffeetrinken plötzlich bewusstlos"<br><br>
+            <b>Ziel:</b> <mark>DKA</mark><br><br>
+            <b>Folgefragen:</b><br>
+            → Was riecht komisch? (Azeton = Ketonkörper)<br>
+            → DKA vs. HHS abgrenzen (BZ-Werte, pH, Osmolalität)<br>
+            → Therapie: NaCl zuerst! K⁺ ≥3,5 vor Insulin!<br>
+            → Antidiabetika alle nennen<br>
+            → Cave: Hirnödem wenn BZ zu schnell gesenkt
+          </div>
+        </div>
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            🌡️ Fall 2 – Junger Mann, Gewichtsverlust, Nachtschweiß
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> „Junger männlicher Patient ins KH überwiesen, vermehrt nachts schwitzt, Gewicht verloren" <i>oder</i> „Fieber + starker Gewichtsverlust"<br><br>
+            <b>Ziel:</b> <mark>Hyperthyreose (M. Basedow)</mark> — aber erst DD B-Symptomatik!<br><br>
+            <b>Folgefragen:</b><br>
+            → DD B-Symptomatik (Malignom, TBC, HIV, Hyperthyreose)<br>
+            → Schilddrüse tasten + Puls (Tachykardie!)<br>
+            → Labor: TSH↓, fT3↑, fT4↑, TRAK<br>
+            → Therapie: Thiamazol + Propranolol sofort<br>
+            → Thyreotoxische Krise Auslöser + Therapie<br>
+            → Dann EKG: VHF → CHA₂DS₂-VASc
+          </div>
+        </div>
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            💔 Fall 3 – Patient mit Brustschmerzen / EKG wird vorgelegt
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> EKG wird wortlos hingeschoben <i>oder</i> „Patient mit akuten Brustschmerzen auf Station"<br><br>
+            <b>Ziel:</b> <mark>Hinterwandinfarkt</mark> (ST-Hebung II, III, aVF)<br><br>
+            <b>Folgefragen:</b><br>
+            → EKG-Befund systematisch (Rhythmus, Lage, ST)<br>
+            → STEMI vs. NSTEMI Unterschied<br>
+            → Soforttherapie: ASS + Ticagrelor + Heparin + Door-to-Balloon &lt;90 min<br>
+            → Cave RV-Infarkt: kein Nitrat!<br>
+            → Komplikationen: Reperfusionsarrhythmie, kardiogener Schock<br>
+            → Drug eluting vs. bare metal stent
+          </div>
+        </div>
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            🫁 Fall 4 – Patient post-OP mit Luftnot
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> „Ältere Patientin nach Knie-TEP klagt plötzlich über Luftnot" <i>oder</i> „Patient nach Bypass-OP mit Dyspnoe"<br><br>
+            <b>Ziel:</b> <mark>Lungenarterienembolie</mark><br><br>
+            <b>Folgefragen:</b><br>
+            → DD Dyspnoe (LAE, Pneumonie, Pneu, ACS, Dekompensation)<br>
+            → EKG: S1Q3-Typ, Sinustachykardie<br>
+            → Wells-Score + D-Dimer + CT-PA<br>
+            → PESI-Score → Therapie nach Schwere<br>
+            → Sofortlyse wann? (Hochrisiko + Schock)<br>
+            → DOAKs: Substanzen, Antagonisten, KI
+          </div>
+        </div>
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            🦴 Fall 5 – Patient mit Rückenschmerzen + Durst + Abgeschlagenheit
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> „Patient mit Abgeschlagenheit, starkem Durst, normaler Miktion und Rückenschmerzen" <i>+ Röntgenbild Schrotschussschädel</i><br><br>
+            <b>Ziel:</b> <mark>Multiples Myelom → Hyperkalzämie</mark><br><br>
+            <b>Folgefragen:</b><br>
+            → DD Hyperkalzämie (Malignom, Hyperparathyreoidismus)<br>
+            → Schrotschussschädel: Osteolysen durch Myelom<br>
+            → Wie kommt es zu Rückenschmerzen? (Osteolyse Wirbelkörper)<br>
+            → Welche Tumoren metastasieren in Knochen? (Lunge, Mamma, Prostata!)<br>
+            → Therapie Hyperkalzämie: Hydratation + Bisphosphonate
+          </div>
+        </div>
+
+        <div style="background:var(--gl); border:0.5pt solid var(--gb); border-left:2.5pt solid var(--g); border-radius:0 3pt 3pt 3pt; padding:5pt 6pt;">
+          <div style="font-size:7.5pt; font-weight:700; color:var(--g); border-bottom:0.5pt solid var(--rule); padding-bottom:2pt; margin-bottom:3pt;">
+            ⚡ Fall 6 – EKG: VHF (wird direkt hingeschoben)
+          </div>
+          <div style="font-size:7.2pt; line-height:1.5;">
+            <b>Einstieg:</b> Draube schiebt schweigend ein EKG rüber → VHF erkennen <i>oder</i> als Folge von Fall 2 (Hyperthyreose → VHF)<br><br>
+            <b>Ziel:</b> <mark>VHF komplett durcharbeiten</mark><br><br>
+            <b>Folgefragen:</b><br>
+            → EKG beschreiben: keine P-Wellen, absolute Arrhythmie<br>
+            → CHA₂DS₂-VASc komplett aufzählen!<br>
+            → Frequenz- vs. Rhythmuskontrolle<br>
+            → Antiarrhythmika: Flecainid/Propafenon vs. Amiodaron<br>
+            → DOAK: Substanzen, KI (mechanische Klappe, APS!)<br>
+            → Ultima ratio: Katheterablation / Pulmonalvenenisolation
+          </div>
+        </div>
+
+      </div>
+      <div class="tip" style="margin-top:6pt"><b>Draubes Methode:</b> Er stellt den Fall offen vor, wartet, lässt dich strukturiert vorgehen, und fragt dann gezielt nach. Er will nicht die komplette Anamnese hören — er will direkt zum Thema. Wenn du stockst, hilft er. Die Fälle aus den Protokollen kommen fast 1:1 wieder.</div>
+    </div>
+  </div>
+
+  <!-- ══ Zeile 6 – volle Breite ══ -->
+  <div class="block-wide">
+    <span class="lbl">High-Yield Fallen &amp; Häufigste Themen nach Protokollfrequenz</span>
+    <div class="card">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8pt;">
+        <div>
+          <div class="ct" style="margin-bottom:4pt">Diese Antworten kosten Punkte wenn falsch</div>
+          <ul class="c">
+            <li><mark><b>Insulin erst wenn K⁺ ≥3,5 mmol/l!</b></mark> Sonst zuerst K⁺ i.v. substituieren.</li>
+            <li><b>RV-Infarkt:</b> kein Nitrat! · kein Morphin (verzögert P2Y12).</li>
+            <li><b>DOAKs KI:</b> mechanische Herzklappen + triple-pos. APS → Marcumar!</li>
+            <li><b>Verapamil/Digitalis bei WPW + VHF</b> = absolut KI → VF!</li>
+            <li><b>Dexamethason ITP:</b> 40 mg (nicht 4 mg!).</li>
+            <li><b>Folsäure allein</b> bei B12-Mangel → maskiert Neurologie!</li>
+            <li><b>Kulturen vor Antibiotika</b> bei Endokarditis!</li>
+            <li><b>Milz in Rechtsseitenlage</b> untersuchen (nicht Linksseitenlage!).</li>
+            <li><b>ACE-Hemmer nach MI</b> – wird oft vergessen zu nennen!</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ct" style="margin-bottom:4pt">Priorisierung nach Protokollfrequenz</div>
+          <ol class="c">
+            <li><b>Lungenuntersuchung</b> (Stimmfremitus, Bronchophonie, Zyanose) – fast jedes Protokoll</li>
+            <li><b>EKG: AV-Blöcke + VHF</b> – bringt diese EKGs mit!</li>
+            <li><b>TVT + LAE + Wells-Score + DOAKs</b></li>
+            <li><b>Diabetes: DKA vs. HHS + Antidiabetika alle</b></li>
+            <li><b>Hyperthyreose</b> (junger Patient mit B-Symptomatik)</li>
+            <li><b>CHA₂DS₂-VASc-Score</b> komplett auswendig</li>
+            <li><b>Endokarditis + Duke-Kriterien + Janeway</b></li>
+            <li><b>Leber: Murphy + Courvoisier + Auskratzen + Milz re.</b></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div><!-- /grid -->
+
+<div class="ftr">
+  <span>M3-Prüfungsskript · Dr. Draube (Innere Medizin) · aus 7+ Protokollen SS 2013 – WS 2025/26</span>
+  <span>Alle Angaben nach bestem Wissen · keine Gewähr · Stand 2025</span>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>
